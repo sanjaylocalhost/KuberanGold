@@ -5,59 +5,72 @@ const articles = [
     title: 'How digital gold and silver work in India',
     excerpt: 'A plain-language overview of buying, holding, selling, and tracking live rates.',
     href: '/how-it-works',
+    image: '/images/blog-digital-gold.jpg',
+    imageAlt: 'Smartphone beside a rich 24K gold coin and bars on cream marble against a deep peacock teal arch',
   },
   {
     tag: 'SIP',
     title: 'Building a steady habit with a ₹10 SIP',
     excerpt: 'Why small, consistent contributions can make precious metal saving approachable.',
     href: '/sip',
+    image: '/images/blog-sip-habit.jpg',
+    imageAlt: 'Ascending stacks of burnished 24K gold coins growing across a cream marble plinth',
   },
   {
     tag: 'Gold & Silver',
     title: 'Gold vs silver: saving side by side',
     excerpt: 'Understand how Kuberangold lets you explore both metals from one account.',
     href: '/gold',
+    image: '/images/blog-gold-silver.jpg',
+    imageAlt: 'Classic brass balance scale holding a 24K gold coin and bar opposite a silver coin and bar',
   },
 ];
 ---
 
-<section id="blog-section" class="relative py-16 sm:py-24 bg-[var(--bg-cream-light)] border-y border-[var(--border-soft)]">
+<section id="blog-section" class="relative py-16 sm:py-24 bg-[#E4DDF8] border-y border-[#6C4FD9]/15">
   <div class="site-container">
-    <div class="coin-over flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
-          Journal
-        </p>
-        <h2 class="mt-2 text-3xl font-bold sm:text-4xl">From the KuberanGold blog</h2>
+    <!-- Centred heading & button -->
+    <div class="coin-over text-center max-w-2xl mx-auto" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+        Journal
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl text-[#2B1B5E]">
+        From the KuberanGold blog
+      </h2>
+      <div class="mt-5">
+        <a href="/faq" class="btn-outline-gold">Read all guides</a>
       </div>
-      <a href="/faq" class="btn-outline-gold self-start sm:self-auto">Read all guides</a>
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-3" data-stagger-group="blog">
       {articles.map((article) => (
-        <article class="stagger-card coin-over cream-card overflow-hidden flex flex-col">
-          <div class="h-44 bg-[linear-gradient(135deg,#F0E6D2_0%,#E2CE9E_100%)] flex items-center justify-center p-6">
+        <article class="stagger-card card-lift coin-over cream-card overflow-hidden flex flex-col">
+          <div class="h-48 w-full relative overflow-hidden bg-[#2B1B5E]">
             <img
-              src="/images/kuberangold-coin.webp"
-              alt=""
-              width="72"
-              height="72"
+              src={article.image}
+              alt={article.imageAlt}
+              width="640"
+              height="360"
               loading="lazy"
               decoding="async"
-              class="h-16 w-16 object-contain opacity-90"
+              class="card-media-zoom h-full w-full object-cover object-center"
             />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2B1B5E]/35 via-transparent to-transparent"
+              aria-hidden="true"
+            ></div>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <span class="rounded-full bg-[var(--gold-start)]/15 px-3 py-1 text-[11px] font-semibold text-[var(--gold-deep)]">
+              <span class="rounded-full bg-[#6C4FD9]/12 border border-[#6C4FD9]/25 px-3 py-1 text-[11px] font-semibold text-[#5A3FC4]">
                 {article.tag}
               </span>
-              <h3 class="mt-3 text-xl font-bold leading-snug">{article.title}</h3>
-              <p class="mt-2 text-sm text-[var(--ink-secondary)]">{article.excerpt}</p>
+              <h3 class="mt-3 text-xl font-bold leading-snug text-[#2B1B5E]">{article.title}</h3>
+              <p class="mt-2 text-sm text-[#4B3D7A]">{article.excerpt}</p>
             </div>
             <a
               href={article.href}
-              class="mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[var(--gold-deep)] hover:underline underline-offset-4"
+              class="mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#5A3FC4] hover:text-[#2B1B5E] hover:underline underline-offset-4"
             >
               Read more →
             </a>

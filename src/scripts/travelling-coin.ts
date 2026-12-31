@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -22,10 +23,10 @@ function createEdgeBumpTexture(): THREE.CanvasTexture {
   canvas.width = 512;
   canvas.height = 64;
   const ctx = canvas.getContext('2d')!;
-  const ridges = 104;
+  const ridges = 108;
   const step = canvas.width / ridges;
   for (let i = 0; i < ridges; i++) {
-    ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#353535';
+    ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#5A5A5A';
     ctx.fillRect(i * step, 0, step, canvas.height);
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -35,22 +36,26 @@ function createEdgeBumpTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-/**
- * Computes the screen-space center of an element relative to the viewport.
- */
-function getElementViewportCenter(el: Element | null, fallbackX: number, fallbackY: number) {
-  if (!el) return { x: fallbackX, y: fallbackY, width: 120 };
-  const rect = el.getBoundingClientRect();
-  return {
-    x: rect.left + rect.width / 2,
-    y: rect.top + rect.height / 2,
-    width: rect.width,
-  };
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function clamp01(v: number): number {
+  return Math.max(0, Math.min(1, v));
+}
+
+function smoothstep(t: number): number {
+  const c = clamp01(t);
+  return c * c * (3 - 2 * c);
 }
 
 /**
- * Initializes Lenis smooth scroll, desktop pinned Safety horizontal scrolling,
- * staggered reveal animations, and the single scroll-driven 3D KuberanGold coin.
+ * Live DOM-anchored 3D KuberanGold coin controller.
+ * Uses real getBoundingClientRect() positions on every frame so the coin:
+ *  - Stands 100% UPRIGHT ("K" horizontal, never tilted 90 deg)
+ *  - Lands dead-center inside the middle card icon slot and scrolls with it
+ *  - Sits exact 1 radius above the Safety gold line and rolls cleanly across slides
+ *  - Settles dead-center between the fingers of the hand inside the Footer
  */
 export function initTravellingCoin() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,7 +68,7 @@ export function initTravellingCoin() {
 
   // Smooth scrolling via Lenis
   const lenis = new Lenis({
-    duration: 1.08,
+    duration: 1.05,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
@@ -73,26 +78,63 @@ export function initTravellingCoin() {
   });
   gsap.ticker.lagSmoothing(0);
 
-  // Staggered card reveals for Redeem (1g, 2g, 5g) and Blog sections
+  // Staggered card reveals for Redeem, Blog, ThreeCards & Partners
   document.querySelectorAll<HTMLElement>('[data-stagger-group]').forEach((group) => {
     const cards = group.querySelectorAll<HTMLElement>('.stagger-card');
     if (cards.length === 0) return;
     gsap.fromTo(
       cards,
-      { y: 36, opacity: 0 },
+      { y: 34, opacity: 0, scale: 0.97 },
       {
         y: 0,
         opacity: 1,
+        scale: 1,
         duration: 0.72,
-        stagger: 0.14,
-        ease: 'power2.out',
+        stagger: 0.11,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: group,
-          start: 'top 84%',
+          start: 'top 86%',
           toggleActions: 'play none none reverse',
         },
       }
     );
+  });
+
+  // Smooth section heading & element reveals
+  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    const delay = parseFloat(el.dataset.revealDelay || '0');
+    gsap.fromTo(
+      el,
+      { y: 26, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.72,
+        delay,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+  });
+
+  // Subtle parallax drift on hero & app phones like reference luxury motion
+  document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+    const shift = parseFloat(el.dataset.parallax || '-24');
+    gsap.to(el, {
+      y: shift,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.closest('section') || el,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 0.8,
+      },
+    });
   });
 
   // Pinned horizontal scroll for the Safety section on desktop (>= 768px)
@@ -115,9 +157,9 @@ export function initTravellingCoin() {
         scrollTrigger: {
           trigger: safetySection,
           start: 'top top',
-          end: () => `+=${Math.max(window.innerWidth * 2.2, safetyTrack.scrollWidth - window.innerWidth)}`,
+          end: () => `+=${Math.max(window.innerWidth * 2.1, safetyTrack.scrollWidth - window.innerWidth)}`,
           pin: true,
-          scrub: 1,
+          scrub: 0.9,
           invalidateOnRefresh: true,
         },
       });
@@ -129,7 +171,7 @@ export function initTravellingCoin() {
 
   setupSafetyPin();
 
-  // If WebGL is unavailable, keep static coin images visible
+  // If WebGL is unavailable, keep crisp static coin images visible
   if (!canvas || !hasWebGL()) {
     if (canvas) canvas.style.display = 'none';
     window.addEventListener('resize', () => {
@@ -139,7 +181,7 @@ export function initTravellingCoin() {
     return;
   }
 
-  // Three.js renderer on transparent fixed canvas
+  // Renderer with bright studio environment lighting (prevents brown/black reflections)
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
@@ -149,55 +191,82 @@ export function initTravellingCoin() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 0.94;
 
   const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
   const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0, 10);
 
-  // Warm studio lighting matching cream + gold theme
-  scene.add(new THREE.AmbientLight(0xfff5dc, 1.05));
-  const key = new THREE.DirectionalLight(0xfff0c4, 2.2);
-  key.position.set(5, 6, 8);
+  // Rich sculpted warm lighting for deep burnished 24K dark gold
+  scene.add(new THREE.HemisphereLight(0xfff1cc, 0x7d5514, 0.92));
+  const key = new THREE.DirectionalLight(0xfff4d6, 1.35);
+  key.position.set(4, 6, 9);
   scene.add(key);
+  const fill = new THREE.DirectionalLight(0xc9962e, 0.68);
+  fill.position.set(-5, -2, 6);
+  scene.add(fill);
 
-  const rim = new THREE.DirectionalLight(0xd4a843, 1.25);
-  rim.position.set(-6, -2, 5);
-  scene.add(rim);
-
-  const loader = new THREE.TextureLoader();
+  // Build coin with SEPARATE upright CircleGeometry caps + open ridged CylinderGeometry rim
+  // This guarantees "K" is ALWAYS 100% upright on both front & back faces!
+  const radius = 1.0;
+  const thickness = 0.13;
   const edgeBump = createEdgeBumpTexture();
 
-  const edgeMat = new THREE.MeshStandardMaterial({
-    color: 0xc99632,
-    metalness: 0.92,
+  const rimMat = new THREE.MeshStandardMaterial({
+    color: 0xa8761f,
+    metalness: 0.85,
     roughness: 0.28,
     bumpMap: edgeBump,
-    bumpScale: 0.08,
+    bumpScale: 0.05,
+    envMapIntensity: 1.0,
   });
 
   const faceMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    metalness: 0.45,
-    roughness: 0.26,
+    color: 0xd9b15f,
+    metalness: 0.30,
+    roughness: 0.32,
+    emissive: 0x261704,
+    emissiveIntensity: 0.06,
     transparent: true,
     alphaTest: 0.15,
+    envMapIntensity: 0.65,
   });
 
   const coinGroup = new THREE.Group();
-  const radius = 1.0;
-  const thickness = 0.13;
-  const geo = new THREE.CylinderGeometry(radius, radius, thickness, 72, 1);
-  // Orient cylinder cap faces directly toward +Z and -Z
-  geo.rotateX(Math.PI / 2);
 
-  const coinMesh = new THREE.Mesh(geo, [edgeMat, faceMat, faceMat]);
-  coinGroup.add(coinMesh);
+  // Open-ended ridged edge rim
+  const rimGeo = new THREE.CylinderGeometry(radius * 0.992, radius * 0.992, thickness, 72, 1, true);
+  rimGeo.rotateX(Math.PI / 2);
+  const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+  coinGroup.add(rimMesh);
+
+  // Front upright face (+Z)
+  const faceGeo = new THREE.CircleGeometry(radius, 72);
+  const frontMesh = new THREE.Mesh(faceGeo, faceMat);
+  frontMesh.position.z = thickness / 2 + 0.002;
+  coinGroup.add(frontMesh);
+
+  // Back upright face (-Z)
+  const backMesh = new THREE.Mesh(faceGeo, faceMat);
+  backMesh.position.z = -thickness / 2 - 0.002;
+  backMesh.rotation.y = Math.PI;
+  coinGroup.add(backMesh);
+
   scene.add(coinGroup);
 
   const heroFallback = document.querySelector<HTMLElement>('[data-coin-hero-fallback]');
   const cardFallback = document.querySelector<HTMLElement>('[data-coin-card-fallback]');
   const footerFallback = document.querySelector<HTMLElement>('[data-coin-footer-fallback]');
+
+  const heroEl = document.getElementById('coin-hero-anchor');
+  const cardEl = document.getElementById('coin-card-anchor');
+  const safetySectionEl = document.getElementById('safety-section');
+  const safetyLineEl = document.getElementById('safety-gold-line');
+  const safetyBiscuits = Array.from(document.querySelectorAll<HTMLElement>('.safety-gold-biscuit'));
+  const footerEl = document.getElementById('coin-footer-anchor');
 
   const worldFromViewport = (pxX: number, pxY: number) => {
     const ndcX = (pxX / window.innerWidth) * 2 - 1;
@@ -208,173 +277,209 @@ export function initTravellingCoin() {
     return camera.position.clone().add(dir.multiplyScalar(dist));
   };
 
-  // Convert desired pixel diameter at z=0 into Three.js scale
   const scaleForPixels = (pxDiameter: number) => {
     const visibleHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
     const worldPerPx = visibleHeight / window.innerHeight;
     return (pxDiameter * worldPerPx) / (radius * 2);
   };
 
-  // Normalized scroll state scrubbed across the full document
-  const state = {
-    x: window.innerWidth / 2,
-    y: window.innerHeight / 2,
-    sizePx: 180,
-    rotY: 0,
-    rotX: 0,
-    rotZ: 0,
+  const centerOf = (el: Element | null) => {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, top: r.top, bottom: r.bottom };
   };
 
-  const applyState = () => {
-    const wp = worldFromViewport(state.x, state.y);
-    coinGroup.position.copy(wp);
-    coinGroup.scale.setScalar(scaleForPixels(state.sizePx));
-    coinGroup.rotation.set(state.rotX, state.rotY, state.rotZ);
-  };
+  let coinReady = false;
+  let rafId = 0;
+  const clock = new THREE.Clock();
 
-  let coinTimeline: gsap.core.Timeline | null = null;
+  // Sequential hero intro: 6 gold biscuits stack in a 3-2-1 triangle pyramid, THEN the 3D coin appears!
+  const heroCoinIntro = { progress: 0 };
+  const heroBiscuits = Array.from(document.querySelectorAll<HTMLElement>('.hero-biscuit'))
+    .sort((a, b) => Number(a.dataset.biscuitOrder || 0) - Number(b.dataset.biscuitOrder || 0));
 
-  const buildCoinTimeline = () => {
-    if (coinTimeline) {
-      coinTimeline.kill();
-      coinTimeline = null;
-    }
-
-    const isMobile = window.innerWidth < 768;
-    const heroEl = document.getElementById('coin-hero-anchor');
-    const cardEl = document.getElementById('coin-card-anchor');
-    const safetyLine = document.getElementById('safety-gold-line');
-    const appEl = document.getElementById('app-phones-anchor');
-    const redeemEl = document.getElementById('redeem-section');
-    const partnersEl = document.getElementById('partners-section');
-    const blogEl = document.getElementById('blog-section');
-    const finalEl = document.getElementById('final-card-box');
-    const footerEl = document.getElementById('coin-footer-anchor');
-
-    const heroC = getElementViewportCenter(heroEl, window.innerWidth * 0.5, window.innerHeight * 0.42);
-    const cardC = getElementViewportCenter(cardEl, window.innerWidth * 0.5, window.innerHeight * 0.5);
-    const footerC = getElementViewportCenter(footerEl, window.innerWidth * 0.5, window.innerHeight * 0.58);
-    const safetyLineY = safetyLine
-      ? safetyLine.getBoundingClientRect().top
-      : window.innerHeight * 0.84;
-
-    const heroSize = isMobile ? Math.min(168, heroC.width * 0.92) : Math.min(196, heroC.width * 0.94);
-    const cardSize = isMobile ? 56 : 62;
-    const rollSize = isMobile ? 76 : 96;
-    const travelSize = isMobile ? 84 : 112;
-    const footerSize = isMobile ? 116 : 124;
-
-    // Starting position at Hero
-    state.x = heroC.x;
-    state.y = heroC.y;
-    state.sizePx = heroSize;
-    state.rotY = 0;
-    state.rotX = 0;
-    state.rotZ = 0;
-    applyState();
-
-    // Hide static fallback images once WebGL coin is live
-    if (heroFallback) heroFallback.style.opacity = '0';
-    if (cardFallback) cardFallback.style.opacity = '0';
-    if (footerFallback) footerFallback.style.opacity = '0';
-
-    const tl = gsap.timeline({
-      defaults: { ease: 'sine.inOut' },
-      scrollTrigger: {
-        trigger: document.body,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.9,
-        invalidateOnRefresh: true,
-        onUpdate: applyState,
+  if (heroBiscuits.length > 0) {
+    gsap.set(heroBiscuits, { y: -38, opacity: 0, scale: 0.92 });
+    const introTl = gsap.timeline({ delay: 0.1 });
+    heroBiscuits.forEach((biscuit, idx) => {
+      introTl.to(
+        biscuit,
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.36,
+          ease: 'bounce.out',
+        },
+        idx * 0.14
+      );
+    });
+    introTl.to(
+      heroCoinIntro,
+      {
+        progress: 1,
+        duration: 0.68,
+        ease: 'back.out(1.4)',
       },
-    });
+      '+=0.06'
+    );
+  } else {
+    heroCoinIntro.progress = 1;
+  }
 
-    // 1. Hero -> Cards (flip vertically, thin edge halfway, shrink into middle card icon)
-    tl.to(state, {
-      x: isMobile ? window.innerWidth * 0.5 : cardC.x,
-      y: isMobile ? window.innerHeight * 0.5 : window.innerHeight * 0.5,
-      sizePx: cardSize,
-      rotY: Math.PI * 2,
-      rotX: 0.18,
-      duration: 1.4,
-    });
+  const updateCoinFromDOM = () => {
+    if (!coinReady) return;
 
-    // 2. Cards -> Safety (flip again, drop toward the thin gold line)
-    tl.to(state, {
-      x: isMobile ? window.innerWidth * 0.5 : window.innerWidth * 0.18,
-      y: isMobile ? window.innerHeight * 0.54 : Math.min(window.innerHeight * 0.82, Math.max(window.innerHeight * 0.68, safetyLineY - rollSize * 0.5)),
-      sizePx: rollSize,
-      rotY: Math.PI * 4,
-      rotX: 0,
-      duration: 1.1,
-    });
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    const isMobile = vw < 768;
+    const t = clock.getElapsedTime();
 
-    // 3. Safety slides: roll along the gold line (desktop) or drop centre (mobile)
-    tl.to(state, {
-      x: isMobile ? window.innerWidth * 0.5 : window.innerWidth * 0.82,
-      y: isMobile ? window.innerHeight * 0.56 : Math.min(window.innerHeight * 0.82, Math.max(window.innerHeight * 0.68, safetyLineY - rollSize * 0.5)),
-      rotZ: isMobile ? -Math.PI : -Math.PI * 4,
-      duration: 2.8,
-      ease: 'none',
-    });
+    const heroR = centerOf(heroEl);
+    const cardR = centerOf(cardEl);
+    const footerR = centerOf(footerEl);
 
-    // 4. Safety -> App (drop down behind the two phones)
-    tl.to(state, {
-      x: window.innerWidth * 0.5,
-      y: appEl ? window.innerHeight * 0.5 : window.innerHeight * 0.52,
-      sizePx: travelSize,
-      rotY: Math.PI * 5,
-      rotZ: -Math.PI * 4,
-      duration: 1.2,
-    });
+    const heroSize = isMobile ? 168 : 196;
+    const cardSize = isMobile ? 76 : 84;
+    const rollSize = isMobile ? 74 : 92;
+    const travelSize = isMobile ? 76 : 104;
+    const footerSize = isMobile ? 116 : 126;
 
-    // 5. Redeem, Partners, Blog (travels down centre in the gaps)
-    if (redeemEl || partnersEl || blogEl) {
-      tl.to(state, {
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.44,
-        rotY: Math.PI * 6,
-        rotX: 0.12,
-        duration: 1.5,
-      });
-      tl.to(state, {
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.58,
-        rotY: Math.PI * 7,
-        rotX: -0.08,
-        duration: 1.4,
-      });
+    const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
+    const scrollRemaining = Math.max(0, docMax - window.scrollY);
+
+    let targetX = vw * 0.5;
+    let targetY = vh * 0.5;
+    let sizePx = heroSize;
+    let rotY = 0;
+    let rotX = 0;
+    let rotZ = 0;
+
+    // Determine exact active phase directly from real live viewport positions!
+    const safetyActive = safetyST ? safetyST.isActive : false;
+    const safetyProgress = safetyST ? safetyST.progress : 0;
+    const safetyRect = safetySectionEl ? safetySectionEl.getBoundingClientRect() : null;
+    const mobileSafetyActive =
+      isMobile && safetyRect ? safetyRect.top < vh * 0.72 && safetyRect.bottom > vh * 0.28 : false;
+
+    if (footerR && (footerR.top < vh * 0.96 || scrollRemaining < vh * 0.22)) {
+      // PHASE 5: Footer — spin smoothly into the open palm and lock dead-center above #SAVEINGOLD!
+      const posProgress = clamp01((vh * 0.96 - footerR.y) / (vh * 0.28));
+      const bottomProgress = clamp01(1 - scrollRemaining / Math.max(1, vh * 0.22));
+      const p = smoothstep(Math.max(posProgress, bottomProgress));
+      targetX = lerp(vw * 0.5, footerR.x, p);
+      targetY = lerp(vh * 0.30, footerR.y, p);
+      sizePx = lerp(travelSize, footerSize, p);
+      rotY = lerp(Math.PI * 1.6, 0, p); // Settles upright facing forward!
+      rotZ = 0;
+    } else if (safetyActive && !isMobile) {
+      // PHASE 3 (Desktop): Pinned Safety section — coin rides a GRAPH-STYLE UP/DOWN wave + climbs over gold biscuits!
+      const lineRect = safetyLineEl ? safetyLineEl.getBoundingClientRect() : null;
+      const baseLineY = lineRect ? lineRect.top + lineRect.height * 0.58 : vh * 0.84;
+      const startX = vw * 0.1;
+      const endX = vw * 0.9;
+      const x = lerp(startX, endX, safetyProgress);
+      const distMoved = x - startX;
+      const coinRadiusPx = rollSize / 2;
+
+      // Graph-type up-and-down wave with rising trend (peaks & dips)
+      const graphWave =
+        Math.sin(safetyProgress * Math.PI * 3.4 - 0.5) * 28 +
+        Math.sin(safetyProgress * Math.PI * 6.8) * 11 +
+        (safetyProgress - 0.5) * -32;
+
+      // Compute smooth bump lift whenever the coin rolls over any gold biscuit bar
+      let humpLift = 0;
+      let slopeTilt = 0;
+      for (const bar of safetyBiscuits) {
+        const br = bar.getBoundingClientRect();
+        const barCenterX = br.left + br.width / 2;
+        const barHeight = Math.max(32, br.height - 4);
+        const halfSpan = br.width * 0.58 + coinRadiusPx * 0.9;
+        const dx = x - barCenterX;
+        const absDx = Math.abs(dx);
+        if (absDx < halfSpan) {
+          const u = dx / halfSpan; // -1 .. +1
+          const bell = 0.5 * (1 + Math.cos(Math.PI * u));
+          const localLift = (barHeight + 12) * Math.pow(bell, 0.86);
+          if (localLift > humpLift) {
+            humpLift = localLift;
+            slopeTilt = Math.sin(Math.PI * u) * 0.24;
+          }
+          bar.style.filter = `brightness(${1 + bell * 0.24}) drop-shadow(0 6px 16px rgba(255,201,64,${0.32 + bell * 0.48}))`;
+        } else {
+          bar.style.filter = '';
+        }
+      }
+
+      targetX = x;
+      targetY = Math.min(vh - coinRadiusPx - 10, baseLineY + graphWave - coinRadiusPx * 0.65 - humpLift);
+      sizePx = rollSize + (humpLift > 12 ? 6 : 0);
+      rotY = slopeTilt * 1.35 + Math.cos(safetyProgress * Math.PI * 4) * 0.2;
+      rotX = slopeTilt * -0.4;
+      rotZ = -(distMoved / coinRadiusPx);
+    } else if (mobileSafetyActive && safetyRect) {
+      // PHASE 3 (Mobile): Same graph-type up-and-down coin wave as user scrolls through Trust & Safety!
+      const mp = clamp01((vh * 0.72 - safetyRect.top) / Math.max(1, safetyRect.height + vh * 0.2));
+      const startX = vw * 0.14;
+      const endX = vw * 0.86;
+      const x = lerp(startX, endX, mp);
+      const coinRadiusPx = rollSize / 2;
+      const waveY =
+        Math.sin(mp * Math.PI * 3.5 - 0.5) * (vh * 0.08) +
+        Math.cos(mp * Math.PI * 7.0) * 14 +
+        (mp - 0.5) * -(vh * 0.06);
+
+      targetX = x;
+      targetY = Math.max(vh * 0.22, Math.min(vh - coinRadiusPx - 18, vh * 0.64 + waveY));
+      sizePx = rollSize * 0.88;
+      rotY = Math.sin(mp * Math.PI * 4) * 0.65;
+      rotZ = -(mp * vw * 0.9 / Math.max(1, coinRadiusPx));
+    } else if (heroR && cardR && cardR.y > vh * 0.18) {
+      // PHASE 1 & 2: Hero -> Middle Card!
+      // When card is near center of viewport (0.38..0.68), coin sits DEAD CENTER upright in the card!
+      const startY = heroR.y;
+      const p = clamp01((vh * 0.96 - cardR.y) / (vh * 0.44));
+      const e = smoothstep(p);
+
+      targetX = lerp(heroR.x, cardR.x, e);
+      targetY = lerp(startY, cardR.y, e);
+      sizePx = lerp(heroSize, cardSize, e);
+
+      // Clean single vertical flip mid-flight; lands 100% upright facing forward at p = 1
+      rotY = Math.sin(e * Math.PI) * Math.PI;
+      if (p < 0.05) {
+        // Sequential hero reveal right after the 4 gold biscuits finish stacking
+        const intro = clamp01(heroCoinIntro.progress);
+        const introDrop = (1 - intro) * -72;
+        sizePx *= Math.max(0.001, intro);
+        targetY += introDrop + Math.sin(t * 2.1) * 5 * intro;
+        rotY += (1 - intro) * Math.PI * 1.1;
+      }
+    } else {
+      // PHASE 4: Travel smoothly in a graceful S-curve down between App, Redeem, Partners, Blog, Final card
+      const scrollFrac = clamp01(window.scrollY / docMax);
+      targetX = vw * 0.5 + Math.sin(scrollFrac * Math.PI * 4) * (vw * 0.045);
+      targetY = vh * 0.46 + Math.sin(scrollFrac * Math.PI * 5) * (vh * 0.07);
+      sizePx = travelSize;
+      rotY = scrollFrac * Math.PI * 8;
+      rotZ = Math.sin(scrollFrac * Math.PI * 4) * 0.16;
     }
 
-    // 6. Final card (tucks behind card, then emerges below it)
-    if (finalEl) {
-      tl.to(state, {
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.72,
-        sizePx: travelSize * 0.92,
-        rotY: Math.PI * 8,
-        rotX: 0,
-        duration: 1.2,
-      });
-    }
+    const wp = worldFromViewport(targetX, targetY);
+    coinGroup.position.copy(wp);
+    coinGroup.scale.setScalar(scaleForPixels(sizePx));
+    coinGroup.rotation.set(rotX, rotY, rotZ);
+    renderer.render(scene, camera);
+  };
 
-    // 7. Footer (spins edge-on, then settles between the fingers of the hand)
-    tl.to(state, {
-      x: footerC.x,
-      y: isMobile ? window.innerHeight * 0.54 : window.innerHeight * 0.56,
-      sizePx: footerSize,
-      rotY: Math.PI * 10,
-      rotZ: 0,
-      rotX: 0,
-      duration: 1.2,
-      ease: 'power2.out',
-    });
-
-    coinTimeline = tl;
+  const renderLoop = () => {
+    updateCoinFromDOM();
+    rafId = requestAnimationFrame(renderLoop);
   };
 
   // Load user's real KuberanGold coin texture
+  const loader = new THREE.TextureLoader();
   loader.load(
     '/images/kuberangold-coin.webp',
     (texture) => {
@@ -383,12 +488,17 @@ export function initTravellingCoin() {
       faceMat.map = texture;
       faceMat.needsUpdate = true;
 
-      buildCoinTimeline();
-      renderer.render(scene, camera);
+      // Hide static fallbacks cleanly once WebGL coin is live
+      if (heroFallback) heroFallback.style.opacity = '0';
+      if (cardFallback) cardFallback.style.opacity = '0';
+      if (footerFallback) footerFallback.style.opacity = '0';
+
+      coinReady = true;
+      updateCoinFromDOM();
+      renderLoop();
     },
     undefined,
     () => {
-      // Fallback to static images if texture fails to load
       canvas.style.display = 'none';
       if (heroFallback) heroFallback.style.opacity = '1';
       if (cardFallback) cardFallback.style.opacity = '1';
@@ -396,33 +506,29 @@ export function initTravellingCoin() {
     }
   );
 
-  // Subtle idle float when resting in the hero
-  const clock = new THREE.Clock();
-  let rafId = 0;
-  const renderLoop = () => {
-    const t = clock.getElapsedTime();
-    if (window.scrollY < 40) {
-      coinMesh.position.y = Math.sin(t * 2.1) * 0.08;
-    } else {
-      coinMesh.position.y = 0;
-    }
-    renderer.render(scene, camera);
-    rafId = requestAnimationFrame(renderLoop);
-  };
-  renderLoop();
+  // Refresh ScrollTrigger after fonts & images finish loading
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+    });
+  }
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
 
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     setupSafetyPin();
-    buildCoinTimeline();
     ScrollTrigger.refresh();
+    updateCoinFromDOM();
   });
 
   window.addEventListener('pagehide', () => {
     cancelAnimationFrame(rafId);
     lenis.destroy();
+    pmrem.dispose();
     renderer.dispose();
   });
 }

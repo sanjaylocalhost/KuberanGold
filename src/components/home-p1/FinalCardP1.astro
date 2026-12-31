@@ -14,24 +14,24 @@ const features = [
   <div class="site-container">
     <div
       id="final-card-box"
-      class="coin-over cream-card-soft relative overflow-hidden p-8 sm:p-12 lg:p-16 grid items-center gap-12 lg:grid-cols-12"
+      class="coin-over relative overflow-hidden rounded-[2rem] border border-white/20 bg-peacock-ocean p-8 sm:p-12 lg:p-16 grid items-center gap-12 lg:grid-cols-12 shadow-[0_32px_70px_-28px_rgba(43,27,94,0.48)]"
     >
-      <!-- Left: text, 5 features, app store buttons -->
-      <div class="lg:col-span-7">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
+      <!-- Left: text, 5 features, buttons -->
+      <div class="lg:col-span-7 text-white">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFC940]">
           Get Started
         </p>
-        <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
+        <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl !text-white">
           Ready to begin your KuberanGold journey?
         </h2>
-        <p class="mt-4 max-w-xl text-sm sm:text-base text-[var(--ink-secondary)]">
+        <p class="mt-4 max-w-xl text-sm sm:text-base text-[#EDE9FB]">
           Continue to your existing Kuberangold account to buy, sell, or start a SIP from ₹10.
         </p>
 
         <ul class="mt-7 grid gap-2.5 sm:grid-cols-2">
           {features.map((feat) => (
-            <li class="flex items-center gap-2.5 text-sm font-medium text-[var(--ink-primary)]">
-              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--gradient-gold)] text-[10px] font-bold text-[#1A1205]">
+            <li class="flex items-center gap-2.5 text-sm font-medium text-white">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFC940] text-[10px] font-bold text-[#2B1B5E]">
                 ✓
               </span>
               {feat}
@@ -41,56 +41,55 @@ const features = [
 
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={SITE.appLinks.buyGold} class="btn-gold">Buy gold now</a>
-          <a href={SITE.appLinks.signIn} class="btn-outline-gold">Sign in</a>
+          <a
+            href={SITE.appLinks.signIn}
+            class="btn-outline-gold"
+          >
+            Sign in
+          </a>
         </div>
       </div>
 
-      <!-- Right: phone with coin stacks & glow -->
+      <!-- Right: larger phone with coin stacks & gold glow -->
       <div class="lg:col-span-5 relative flex items-center justify-center">
         <div
-          class="pointer-events-none absolute h-72 w-72 rounded-full bg-[radial-gradient(circle,var(--gold-glow)_0%,transparent_68%)]"
+          class="glow-breathe pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,201,64,0.34)_0%,transparent_68%)]"
           aria-hidden="true"
         ></div>
 
-        <div class="relative z-10 w-52 sm:w-56 rounded-[2.2rem] border-[7px] border-[#1A1610] bg-[#1A1610] p-2 shadow-[0_28px_60px_-22px_rgba(74,52,14,0.45)]">
-          <div class="rounded-[1.7rem] bg-[var(--bg-cream-light)] p-4 text-center">
-            <img
-              src="/images/kuberangold-coin.webp"
-              alt="KuberanGold coin"
-              width="72"
-              height="72"
-              loading="lazy"
-              decoding="async"
-              class="mx-auto h-16 w-16 object-contain drop-shadow-[0_8px_16px_rgba(176,122,34,0.35)]"
-            />
-            <p class="mt-3 font-heading text-lg font-bold">Start from ₹10</p>
-            <p class="mt-1 text-xs text-[var(--ink-muted)]" data-live-gold>Rate unavailable</p>
-            <a href={SITE.appLinks.startSip} class="btn-gold mt-4 w-full !min-h-[42px] text-xs">
-              Start SIP
-            </a>
-          </div>
+        <div data-parallax="-18" class="relative z-10 w-56 sm:w-64">
+          <img
+            src="/images/first.png"
+            alt="KuberanGold mobile app showing live gold rate and ₹10 daily SIP"
+            width="280"
+            height="560"
+            loading="lazy"
+            decoding="async"
+            class="coin-float w-full h-auto object-contain drop-shadow-[0_28px_52px_rgba(20,10,56,0.52)]"
+          />
         </div>
 
-        <!-- Stacked coins decorative accent -->
         <img
           src="/images/kuberangold-coin.webp"
           alt=""
-          width="68"
-          height="68"
+          width="72"
+          height="72"
           loading="lazy"
           decoding="async"
           aria-hidden="true"
-          class="hidden sm:block absolute -left-2 bottom-6 h-16 w-16 object-contain drop-shadow-lg -rotate-12"
+          style="--float-rot: -12deg;"
+          class="coin-rich coin-float hidden sm:block absolute -left-3 bottom-4 h-16 w-16 object-contain drop-shadow-xl"
         />
         <img
           src="/images/kuberangold-coin.webp"
           alt=""
-          width="58"
-          height="58"
+          width="64"
+          height="64"
           loading="lazy"
           decoding="async"
           aria-hidden="true"
-          class="hidden sm:block absolute -right-1 top-6 h-14 w-14 object-contain drop-shadow-lg rotate-12"
+          style="--float-rot: 12deg;"
+          class="coin-rich coin-float-delay hidden sm:block absolute -right-2 top-4 h-16 w-16 object-contain drop-shadow-xl"
         />
       </div>
     </div>

@@ -4,116 +4,164 @@ import { SITE } from '@/config/site';
 const slides = [
   {
     id: 'certificate',
-    title: 'Verified records',
+    title: 'Clear records',
     objectLabel: 'Certificate Box',
-    text: 'Keep digital receipts and clear records for every transaction inside your Kuberangold account. [TODO] Add verified audit/certificate details.',
+    text: 'Keep digital receipts and clear transaction history inside your Kuberangold account.',
   },
   {
     id: 'vault',
-    title: 'Dedicated custody',
+    title: 'Secure custody',
     objectLabel: 'Vault',
-    text: '[TODO] Add verified vault partner name, location, and physical storage protocols from kuberangold.com.',
+    text: 'All digital gold and silver holdings stay connected to your verified account experience.',
   },
   {
     id: 'shield',
     title: 'Account protection',
     objectLabel: 'Shield Medal',
-    text: 'All sign-in, buy, sell, and SIP actions stay safely inside your existing Kuberangold app. [TODO] Add verified insurance details.',
+    text: 'Sign-in, buy, sell, and SIP actions stay safely inside your existing Kuberangold app.',
   },
   {
     id: 'bars',
-    title: 'Physical backing',
+    title: 'Physical choices',
     objectLabel: 'Gold Bars',
-    text: 'Connect your digital habit to physical coins, bars, and Kuberangold Palace jewellery. [TODO] Add verified purity details.',
+    text: 'Pair your digital habit with coins and bars from our store and jewellery at Kuberangold Palace.',
   },
 ];
 ---
 
 <section
   id="safety-section"
-  class="relative bg-[var(--bg-cream-light)] border-y border-[var(--border-soft)] overflow-x-clip"
+  class="relative bg-[#E4DDF8] border-y border-[#6C4FD9]/15 overflow-x-clip"
 >
-  <!-- Fixed header block inside pinned desktop container -->
-  <div class="site-container pt-16 sm:pt-20 pb-8 coin-over">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
-          Trust &amp; Safety
-        </p>
-        <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
-          Designed around peace of mind.
-        </h2>
-      </div>
-      <a href="/about" class="btn-gold self-start sm:self-auto">Learn more</a>
+  <!-- Centred fixed header block -->
+  <div class="site-container pt-14 sm:pt-16 pb-6 coin-over text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+      Trust &amp; Safety
+    </p>
+    <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl text-[#2B1B5E]">
+      Designed around peace of mind.
+    </h2>
+    <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-[#4B3D7A]">
+      Transparent tracking, connected app security, and physical redemption choices.
+    </p>
+    <div class="mt-5">
+      <a href="/about" class="btn-peacock">Learn more</a>
     </div>
   </div>
 
   <!-- Horizontal track on desktop (pinned via GSAP ScrollTrigger); vertical stack on mobile -->
-  <div class="relative pb-16 md:pb-24" id="safety-pin-viewport">
+  <div class="relative pb-16 md:pb-20" id="safety-pin-viewport">
     <div
       id="safety-track"
-      class="flex flex-col gap-8 px-4 md:flex-row md:gap-0 md:px-0 md:w-[400vw]"
+      class="flex flex-col gap-12 px-4 md:flex-row md:gap-0 md:px-0 md:w-[400vw]"
     >
       {slides.map((slide, idx) => (
         <article
-          class="safety-slide cream-card md:rounded-none md:border-0 md:bg-transparent md:shadow-none p-7 md:p-0 md:w-screen md:shrink-0 md:flex md:items-center"
+          class="safety-slide md:w-screen md:shrink-0 md:flex md:items-center py-6 md:py-10"
           data-safety-slide={idx}
         >
           <div class="site-container grid items-center gap-8 md:grid-cols-12">
             <!-- Title left -->
-            <div class="coin-over md:col-span-4 text-center md:text-left">
-              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-deep)]">
+            <div class="coin-over md:col-span-4 text-center md:text-right">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#6C4FD9]">
                 0{idx + 1} / 04
               </span>
-              <h3 class="mt-2 text-2xl font-bold sm:text-3xl">{slide.title}</h3>
+              <h3 class="mt-2 text-2xl font-bold sm:text-3xl text-[#2B1B5E]">{slide.title}</h3>
             </div>
 
-            <!-- Object on podium centre -->
+            <!-- Icon + gold biscuit pedestal in the centre -->
             <div class="md:col-span-4 flex flex-col items-center justify-center relative">
-              <div class="coin-over flex h-36 w-36 sm:h-44 sm:w-44 items-center justify-center rounded-3xl border border-[var(--border-gold)] bg-white/95 shadow-[0_20px_42px_-20px_rgba(74,52,14,0.3)]">
-                {slide.id === 'certificate' && (
-                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Certificate box">
-                    <rect x="10" y="12" width="44" height="34" rx="5" />
-                    <path d="M18 24h28M18 32h18" stroke-linecap="round" />
-                    <circle cx="44" cy="40" r="8" fill="#F4EFE6" />
-                    <path d="M40 47v8l4-2.5 4 2.5v-8" />
-                  </svg>
-                )}
-                {slide.id === 'vault' && (
-                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Vault">
-                    <rect x="10" y="10" width="44" height="44" rx="6" />
-                    <circle cx="32" cy="32" r="12" />
-                    <path d="M32 20v24M20 32h24M23.5 23.5l17 17M40.5 23.5l-17 17" stroke-linecap="round" />
-                    <circle cx="32" cy="32" r="4" fill="#F4EFE6" />
-                  </svg>
-                )}
-                {slide.id === 'shield' && (
-                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Shield medal">
-                    <path d="M32 8 52 16v15c0 12.5-8.4 21.8-20 25-11.6-3.2-20-12.5-20-25V16L32 8z" />
-                    <path d="m23 32 6 6 12-13" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                )}
-                {slide.id === 'bars' && (
-                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Gold bars">
-                    <path d="M12 46h22l-4-12H16l-4 12zM30 46h22l-4-12H34l-4 12zM21 34h22l-4-12H25l-4 12z" stroke-linejoin="round" />
-                  </svg>
-                )}
-              </div>
-              <div class="podium-stack mt-3" aria-hidden="true">
-                <div class="podium-tier h-4 w-36 sm:w-44"></div>
-                <div class="podium-tier -mt-1.5 h-5 w-48 sm:w-56"></div>
-              </div>
+              {slide.id === 'bars' ? (
+                <!-- Physical choices: show the 3-gold-biscuit pyramid directly in the center spot -->
+                <div class="coin-over flex h-44 sm:h-48 items-center justify-center select-none" aria-label="Gold bars">
+                  <div class="flex flex-col items-center">
+                    <svg viewBox="0 0 116 34" class="w-32 sm:w-36 h-auto -mb-2 z-20 drop-shadow-[0_8px_14px_rgba(166,112,14,0.38)]" fill="none">
+                      <defs>
+                        <linearGradient id="spBarTop3" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#FFE89C" />
+                          <stop offset="50%" stop-color="#F2C14E" />
+                          <stop offset="100%" stop-color="#D49A24" />
+                        </linearGradient>
+                        <linearGradient id="spBarSide3" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#C98E1A" />
+                          <stop offset="50%" stop-color="#E6B23A" />
+                          <stop offset="100%" stop-color="#A87010" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 31 L16 8 Q19 3 26 3 L90 3 Q97 3 100 8 L112 31 Z" fill="url(#spBarSide3)" stroke="#9A660D" stroke-width="1.2" />
+                      <path d="M16 24 L23 9 Q25 6 30 6 L86 6 Q91 6 93 9 L100 24 Z" fill="url(#spBarTop3)" stroke="#FFF2BE" stroke-width="0.9" stroke-opacity="0.72" />
+                      <text x="58" y="19.5" text-anchor="middle" fill="#87550A" font-family="DM Sans, sans-serif" font-size="8" font-weight="800" letter-spacing="1.2">24K</text>
+                    </svg>
+                    <div class="flex items-center justify-center gap-1.5 z-10">
+                      {['GOLD', '999.9'].map((lbl) => (
+                        <svg viewBox="0 0 108 32" class="w-28 sm:w-32 h-auto drop-shadow-[0_10px_16px_rgba(146,96,10,0.34)]" fill="none">
+                          <path d="M4 29 L15 7 Q18 3 25 3 L83 3 Q90 3 93 7 L104 29 Z" fill="url(#spBarSide3)" stroke="#9A660D" stroke-width="1.2" />
+                          <path d="M15 22 L21 8 Q23 6 28 6 L80 6 Q85 6 87 8 L93 22 Z" fill="url(#spBarTop3)" stroke="#FFF2BE" stroke-width="0.85" stroke-opacity="0.7" />
+                          <text x="54" y="18.5" text-anchor="middle" fill="#87550A" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="800" letter-spacing="1.1">{lbl}</text>
+                        </svg>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div class="coin-over flex h-40 w-40 sm:h-48 sm:w-48 items-center justify-center">
+                    {slide.id === 'certificate' && (
+                      <svg class="h-32 w-32 drop-shadow-[0_18px_28px_rgba(43,27,94,0.22)]" viewBox="0 0 80 80" fill="none" aria-label="Certificate box">
+                        <rect x="12" y="14" width="56" height="44" rx="8" fill="#FFFFFF" stroke="#FFC940" stroke-width="3" />
+                        <path d="M22 28h36M22 38h24" stroke="#5A3FC4" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="56" cy="48" r="11" fill="#F2C14E" stroke="#9A660D" stroke-width="2" />
+                        <path d="M51 57v13l5-3.5 5 3.5V57" fill="#D49A24" />
+                      </svg>
+                    )}
+                    {slide.id === 'vault' && (
+                      <svg class="h-32 w-32 drop-shadow-[0_18px_28px_rgba(43,27,94,0.28)]" viewBox="0 0 80 80" fill="none" aria-label="Vault">
+                        <rect x="12" y="12" width="56" height="56" rx="10" fill="#5A3FC4" stroke="#FFC940" stroke-width="3.5" />
+                        <circle cx="40" cy="40" r="16" fill="#2B1B5E" stroke="#FFE28A" stroke-width="3" />
+                        <path d="M40 24v32M24 40h32M29 29l22 22M51 29 29 51" stroke="#FFC940" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="40" cy="40" r="5" fill="#FFE28A" />
+                      </svg>
+                    )}
+                    {slide.id === 'shield' && (
+                      <svg class="h-32 w-32 drop-shadow-[0_18px_28px_rgba(43,27,94,0.28)]" viewBox="0 0 80 80" fill="none" aria-label="Shield medal">
+                        <path d="M40 10 66 20v19c0 16.5-11 28.5-26 32.5C25 67.5 14 55.5 14 39V20L40 10z" fill="#5A3FC4" stroke="#FFC940" stroke-width="3.5" />
+                        <path d="m28 40 8 8 16-18" stroke="#FFE28A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                  </div>
+                  <!-- Slides 1–3: single big gleaming 24K gold biscuit pedestal under each icon -->
+                  <div class="-mt-3 relative z-[12] flex flex-col items-center select-none" aria-hidden="true">
+                    <svg viewBox="0 0 212 52" class="w-48 sm:w-56 h-auto drop-shadow-[0_14px_24px_rgba(146,96,10,0.34)]" fill="none">
+                      <defs>
+                        <linearGradient id={`spBigTop${idx}`} x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#FFE89C" />
+                          <stop offset="50%" stop-color="#F2C14E" />
+                          <stop offset="100%" stop-color="#D49A24" />
+                        </linearGradient>
+                        <linearGradient id={`spBigSide${idx}`} x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#C98E1A" />
+                          <stop offset="50%" stop-color="#E6B23A" />
+                          <stop offset="100%" stop-color="#A87010" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M6 46 L26 11 Q30 5 39 5 L173 5 Q182 5 186 11 L206 46 Z" fill={`url(#spBigSide${idx})`} stroke="#9A660D" stroke-width="1.6" />
+                      <path d="M26 36 L38 13 Q41 9 48 9 L164 9 Q171 9 174 13 L186 36 Z" fill={`url(#spBigTop${idx})`} stroke="#FFF2BE" stroke-width="1.1" stroke-opacity="0.78" />
+                      <text x="106" y="28" text-anchor="middle" fill="#87550A" font-family="DM Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="2.2">24K · KUBERANGOLD</text>
+                    </svg>
+                  </div>
+                </>
+              )}
               <span class="sr-only">{slide.objectLabel}</span>
             </div>
 
             <!-- Text right -->
             <div class="coin-over md:col-span-4 text-center md:text-left">
-              <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
+              <p class="text-sm sm:text-base leading-relaxed text-[#4B3D7A]">
                 {slide.text}
               </p>
               <a
                 href={SITE.appLinks.buyGold}
-                class="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--gold-deep)] hover:underline underline-offset-4"
+                class="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#5A3FC4] hover:text-[#2B1B5E] underline-offset-4 hover:underline"
               >
                 Explore in app →
               </a>
@@ -123,11 +171,99 @@ const slides = [
       ))}
     </div>
 
-    <!-- Continuous thin gold line under all safety slides (coin rolls along this line on desktop!) -->
+    <!-- Continuous graph-type wave line (rising peaks & dips like a live gold chart) -->
     <div
       id="safety-gold-line"
-      class="hidden md:block absolute left-0 right-0 bottom-12 h-[2px] bg-[linear-gradient(90deg,transparent_0%,var(--gold-start)_10%,var(--gold-end)_90%,transparent_100%)]"
+      class="hidden md:block pointer-events-none absolute left-0 right-0 bottom-8 h-32 z-[6]"
       aria-hidden="true"
-    ></div>
+    >
+      <svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="h-full w-full">
+        <defs>
+          <linearGradient id="graphStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6C4FD9" stop-opacity="0.35" />
+            <stop offset="20%" stop-color="#FFC940" />
+            <stop offset="80%" stop-color="#E6A917" />
+            <stop offset="100%" stop-color="#6C4FD9" stop-opacity="0.35" />
+          </linearGradient>
+          <linearGradient id="graphFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFC940" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#6C4FD9" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 108 C110 102, 160 54, 260 64 C360 74, 420 112, 520 82 C620 52, 680 34, 780 58 C880 82, 950 96, 1050 48 C1110 20, 1160 28, 1200 22 L1200 140 L0 140 Z"
+          fill="url(#graphFillGrad)"
+        />
+        <path
+          d="M0 108 C110 102, 160 54, 260 64 C360 74, 420 112, 520 82 C620 52, 680 34, 780 58 C880 82, 950 96, 1050 48 C1110 20, 1160 28, 1200 22"
+          fill="none"
+          stroke="url(#graphStrokeGrad)"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <!-- Subtle mobile graph wave indicator at the bottom of the Safety section -->
+    <div
+      class="md:hidden pointer-events-none absolute left-0 right-0 bottom-0 h-16 z-[4] opacity-80"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 400 72" preserveAspectRatio="none" class="h-full w-full">
+        <path
+          d="M0 54 C60 48, 90 18, 150 28 C210 38, 250 58, 310 26 C350 8, 380 14, 400 12"
+          fill="none"
+          stroke="#FFC940"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <!-- Gold biscuit humps resting along the graph path so the 3D coin climbs up & over each bar -->
+    <div class="hidden md:block pointer-events-none absolute inset-x-0 bottom-16 h-0 z-[14]" aria-hidden="true">
+      {[
+        { leftPct: 28, bottomPx: 12 },
+        { leftPct: 54, bottomPx: 26 },
+        { leftPct: 78, bottomPx: 18 },
+      ].map(({ leftPct, bottomPx }, idx) => (
+        <div
+          class="safety-gold-biscuit absolute -translate-x-1/2 transition-transform duration-200"
+          style={`left: ${leftPct}%; bottom: ${bottomPx}px;`}
+          data-biscuit-idx={idx}
+        >
+          <svg
+            viewBox="0 0 112 44"
+            class="w-28 h-auto drop-shadow-[0_6px_12px_rgba(104,68,12,0.34)]"
+            fill="none"
+          >
+            <defs>
+              <linearGradient id={`barTop${idx}`} x1="56" y1="4" x2="56" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE89C" />
+                <stop offset="48%" stop-color="#F2C14E" />
+                <stop offset="100%" stop-color="#D49A24" />
+              </linearGradient>
+              <linearGradient id={`barSide${idx}`} x1="0" y1="24" x2="112" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C98E1A" />
+                <stop offset="50%" stop-color="#E6B23A" />
+                <stop offset="100%" stop-color="#A87010" />
+              </linearGradient>
+              <linearGradient id={`barShine${idx}`} x1="16" y1="6" x2="96" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF8D6" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="#FFF8D6" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Trapezoid gold bullion bar / biscuit -->
+            <path d="M4 42 L18 14 Q21 8 28 8 L84 8 Q91 8 94 14 L108 42 Z" fill={`url(#barSide${idx})`} stroke="#9A660D" stroke-width="1.4" />
+            <path d="M16 32 L24 14 Q26 10 31 10 L81 10 Q86 10 88 14 L96 32 Z" fill={`url(#barTop${idx})`} stroke="#FFF2BE" stroke-width="1" stroke-opacity="0.72" />
+            <!-- Specular top highlight -->
+            <path d="M26 13 L84 13 L89 22 L22 22 Z" fill={`url(#barShine${idx})`} />
+            <!-- Subtle embossed 24K mark -->
+            <text x="56" y="26" text-anchor="middle" fill="#87550A" font-family="DM Sans, sans-serif" font-size="9" font-weight="800" letter-spacing="1.4" opacity="0.88">24K</text>
+          </svg>
+        </div>
+      ))}
+    </div>
   </div>
 </section>

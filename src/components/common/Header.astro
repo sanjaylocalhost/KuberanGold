@@ -7,68 +7,102 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-40 border-b border-transparent bg-transparent"
+  class="fixed top-0 left-0 right-0 z-40"
   data-site-header
 >
-  <div class="site-container flex h-[4.5rem] items-center justify-between gap-4">
-    <!-- Logo left -->
-    <a href="/" class="inline-flex items-center gap-2.5 shrink-0" aria-label="Kuberangold home">
-      <CoinLogo size={38} />
-      <span class="font-heading text-xl font-bold tracking-tight text-[var(--ink-primary)]">
-        Kuberan<span class="text-[var(--gold-end)]">Gold</span>
-      </span>
-    </a>
-
-    <!-- Menu centre -->
-    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
-      {PRIMARY_NAV.slice(0, 6).map((item) => {
-        const isActive = currentPath === item.href;
-        return (
-          <a
-            href={item.href}
-            aria-current={isActive ? 'page' : undefined}
-            class={`inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
-              isActive
-                ? 'bg-[var(--gold-start)]/15 text-[var(--gold-deep)] font-semibold'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--gold-deep)] hover:bg-[var(--gold-start)]/10'
-            }`}
-          >
-            {item.label}
-          </a>
-        );
-      })}
-    </nav>
-
-    <!-- Two gold buttons right -->
-    <div class="hidden sm:flex items-center gap-2.5">
-      <a href={SITE.appLinks.signIn} class="btn-outline-gold !py-2 !px-4 text-sm">
-        Sign in
-      </a>
-      <a href={SITE.appLinks.buyGold} class="btn-gold !py-2 !px-5 text-sm">
-        Buy gold
+  <!-- Top Status / Announcement Bar -->
+  <div class="w-full bg-[#2B1B5E] text-white border-b border-[#FFC940]/30">
+    <div class="site-container flex min-h-[2.25rem] items-center justify-between gap-3 py-1 text-[11px] sm:text-xs">
+      <div class="flex items-center gap-3 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-[#FFC940]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#FFC940] animate-pulse" aria-hidden="true"></span>
+          Live 24K Gold:
+          <span class="text-white" data-live-gold>—</span>
+        </span>
+        <span class="hidden sm:inline text-white/30" aria-hidden="true">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-[#E3DCFA]">
+          Silver:
+          <span class="font-semibold text-white" data-live-silver>—</span>
+        </span>
+        <span class="hidden md:inline text-white/30" aria-hidden="true">|</span>
+        <span class="hidden md:inline text-[#E3DCFA]">
+          Start Gold &amp; Silver SIP from <strong class="text-[#FFC940]">₹10</strong>
+        </span>
+      </div>
+      <a
+        href={SITE.appLinks.buyGold}
+        class="shrink-0 font-semibold text-[#FFC940] hover:text-[#FFE28A] transition-colors"
+      >
+        Open app →
       </a>
     </div>
+  </div>
 
-    <!-- Mobile toggle -->
-    <button
-      type="button"
-      id="mobile-menu-btn"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-gold)] bg-[var(--bg-card)]/80 text-[var(--ink-primary)]"
-    >
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path id="menu-icon-open" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
-        <path id="menu-icon-close" class="hidden" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </button>
+  <!-- Main Navbar: sleek floating frosted-glass pill bar -->
+  <div class="site-container pt-2.5">
+    <div class="flex h-[3.9rem] items-center justify-between gap-4 rounded-2xl border border-[#6C4FD9]/18 bg-white/88 px-4 sm:px-5 backdrop-blur-xl shadow-[0_14px_34px_-16px_rgba(43,27,94,0.28)]">
+      <!-- Logo left -->
+      <a href="/" class="inline-flex items-center gap-2.5 shrink-0" aria-label="Kuberangold home">
+        <CoinLogo size={36} />
+        <span class="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#2B1B5E]">
+          Kuberan<span class="text-[#6C4FD9]">Gold</span>
+        </span>
+      </a>
+
+      <!-- Menu centre -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+        {PRIMARY_NAV.slice(0, 6).map((item) => {
+          const isActive = currentPath === item.href;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class={`relative inline-flex min-h-[38px] items-center rounded-xl px-3.5 text-sm font-medium transition-all ${
+                isActive
+                  ? 'bg-[#EDE9FB] text-[#5A3FC4] font-semibold'
+                  : 'text-[#4B3D7A] hover:text-[#2B1B5E] hover:bg-[#EDE9FB]/65'
+              }`}
+            >
+              {item.label}
+              {isActive && (
+                <span class="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#FFC940]" aria-hidden="true"></span>
+              )}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Two buttons right -->
+      <div class="hidden sm:flex items-center gap-2">
+        <a href={SITE.appLinks.buyGold} class="btn-outline-gold !py-1.5 !px-4 !min-h-[38px] text-xs sm:text-sm">
+          Buy gold
+        </a>
+        <a href="#site-footer" class="btn-peacock !py-1.5 !px-4 !min-h-[38px] text-xs sm:text-sm">
+          Download app
+        </a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#6C4FD9]/25 bg-[#EDE9FB] text-[#2B1B5E]"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path id="menu-icon-open" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          <path id="menu-icon-close" class="hidden" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Mobile drawer -->
   <div
     id="mobile-menu"
-    class="hidden lg:hidden border-t border-[var(--border-soft)] bg-[var(--bg-cream)]/98 backdrop-blur-md px-4 pb-5 pt-3 shadow-xl"
+    class="hidden lg:hidden border-t border-[#6C4FD9]/15 bg-white px-4 pb-5 pt-3 shadow-2xl"
   >
     <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
       {PRIMARY_NAV.map((item) => {
@@ -79,8 +113,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
             aria-current={isActive ? 'page' : undefined}
             class={`flex min-h-[44px] items-center rounded-xl px-4 text-base font-medium ${
               isActive
-                ? 'bg-[var(--gold-start)]/20 text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-secondary)] hover:bg-[var(--gold-start)]/10'
+                ? 'bg-[#6C4FD9] text-white font-semibold'
+                : 'text-[#4B3D7A] hover:bg-[#EDE9FB] hover:text-[#2B1B5E]'
             }`}
           >
             {item.label}
@@ -88,8 +122,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         );
       })}
       <div class="mt-3 grid grid-cols-2 gap-2.5">
-        <a href={SITE.appLinks.signIn} class="btn-outline-gold text-sm">Sign in</a>
-        <a href={SITE.appLinks.buyGold} class="btn-gold text-sm">Buy gold</a>
+        <a href={SITE.appLinks.buyGold} class="btn-outline-gold text-sm">Buy gold</a>
+        <a href="#site-footer" class="btn-peacock text-sm">Download app</a>
       </div>
     </nav>
   </div>
@@ -111,7 +145,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     });
   }
 
-  // Clear at top -> cream on scroll -> hides when scrolling deeper down, reappears on scroll up
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   let lastY = window.scrollY;
   const onScroll = () => {

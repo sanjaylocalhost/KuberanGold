@@ -1,54 +1,65 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   Phase 1 Theme Variables — Change all colors here in one single place.
+   Royal Purple + Light Lavender + Gold Theme — Single Source of Truth
    ===================================================================== */
 :root {
   color-scheme: light;
 
-  /* Core Phase 1 palette */
-  --bg-cream: #F4EFE6;
-  --bg-cream-light: #FBF8F2;
-  --bg-card: #FFFDF9;
-  --bg-card-soft: #F8F3EA;
-  --bg-podium-top: #FBF7EE;
-  --bg-podium-mid: #EDE3CF;
-  --bg-podium-base: #DFD2B8;
+  /* Royal Purple palette */
+  --deep-teal: #2B1B5E;
+  --peacock: #6C4FD9;
+  --ocean: #5A3FC4;
+  --turquoise: #6C4FD9;
+  --seafoam: rgba(108, 79, 217, 0.35);
+  --mint: #8C74E8;
+  --aqua: #C9BDF5;
 
-  /* Gold gradient tokens */
-  --gold-light: #E8C96D;
-  --gold-start: #D4A843;
-  --gold-end: #B07A22;
-  --gold-deep: #8A5D14;
-  --gold-line: rgba(196, 148, 52, 0.45);
-  --gold-glow: rgba(212, 168, 67, 0.28);
+  /* Light lavender surfaces */
+  --bg-cream: #EDE9FB;
+  --bg-cream-light: #E4DDF8;
+  --bg-card: #FFFFFF;
+  --bg-card-soft: #F5F2FD;
+  --bg-podium-top: #FFFFFF;
+  --bg-podium-mid: #DED6F7;
+  --bg-podium-base: #C5B9EE;
 
-  /* Footer navy */
-  --footer-navy: #020A12;
-  --footer-navy-soft: #0A1624;
-  --footer-text: #EAE4D8;
-  --footer-muted: #A9B1BC;
+  /* Gold accent tokens */
+  --gold-light: #FFE28A;
+  --gold-start: #FFC940;
+  --gold-end: #E6A917;
+  --gold-deep: #B88000;
+  --gold-line: rgba(255, 201, 64, 0.85);
+  --gold-glow: rgba(255, 201, 64, 0.35);
 
-  /* Ink & borders */
-  --ink-primary: #1B1813;
-  --ink-secondary: #4D4538;
-  --ink-muted: #6E6556;
-  --border-soft: rgba(176, 122, 34, 0.18);
-  --border-gold: rgba(212, 168, 67, 0.55);
+  /* Footer deep royal purple */
+  --footer-navy: #2B1B5E;
+  --footer-navy-soft: #3D2880;
+  --footer-text: #FFFFFF;
+  --footer-muted: #D6CCF5;
+
+  /* Crisp dark indigo-purple ink & borders */
+  --ink-primary: #2B1B5E;
+  --ink-secondary: #4B3D7A;
+  --ink-muted: #6A5C99;
+  --border-soft: rgba(108, 79, 217, 0.16);
+  --border-gold: rgba(255, 201, 64, 0.65);
 
   /* Shadows */
-  --shadow-card: 0 14px 40px -20px rgba(74, 52, 14, 0.18), 0 2px 10px -4px rgba(74, 52, 14, 0.08);
-  --shadow-card-hover: 0 22px 50px -20px rgba(74, 52, 14, 0.24);
-  --shadow-podium: 0 26px 46px -22px rgba(74, 52, 14, 0.34);
+  --shadow-card: 0 16px 40px -22px rgba(43, 27, 94, 0.18), 0 2px 10px -4px rgba(108, 79, 217, 0.08);
+  --shadow-card-hover: 0 24px 52px -20px rgba(43, 27, 94, 0.26);
+  --shadow-podium: 0 24px 44px -20px rgba(43, 27, 94, 0.28);
 
   /* Typography */
   --font-heading: "Lora", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Gold gradients */
-  --gradient-gold: linear-gradient(135deg, var(--gold-start) 0%, #C79532 52%, var(--gold-end) 100%);
-  --gradient-gold-soft: linear-gradient(135deg, #F0D88A 0%, var(--gold-start) 60%, var(--gold-end) 100%);
-  --gradient-gold-text: linear-gradient(125deg, #B07A22 0%, #D4A843 50%, #9E6C1A 100%);
+  /* Gradients */
+  --gradient-purple: linear-gradient(135deg, #6C4FD9 0%, #5A3FC4 100%);
+  --gradient-gold: linear-gradient(135deg, #FFD866 0%, #FFC940 52%, #E6A917 100%);
+  --gradient-gold-soft: linear-gradient(135deg, #FFE48F 0%, #FFC940 60%, #E6A917 100%);
+  --gradient-gold-text: linear-gradient(125deg, #6C4FD9 0%, #5A3FC4 100%);
+  --gradient-peacock: linear-gradient(145deg, #6C4FD9 0%, #5A3FC4 58%, #3F2994 100%);
 }
 
 html {
@@ -68,21 +79,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Soft overhead light rays behind the cream canvas */
+/* Soft light lavender backdrop with subtle radial highlight */
 .cream-rays-bg {
   position: relative;
   background:
-    radial-gradient(ellipse 75% 45% at 50% -6%, rgba(255, 250, 235, 0.96) 0%, rgba(244, 239, 230, 0) 70%),
-    conic-gradient(
-      from 160deg at 50% -18%,
-      transparent 0deg,
-      rgba(255, 248, 224, 0.55) 14deg,
-      transparent 28deg,
-      rgba(255, 248, 224, 0.42) 42deg,
-      transparent 56deg,
-      rgba(255, 248, 224, 0.5) 70deg,
-      transparent 84deg
-    ),
+    radial-gradient(ellipse 78% 48% at 50% -6%, rgba(108, 79, 217, 0.14) 0%, rgba(237, 233, 251, 0) 70%),
+    radial-gradient(ellipse 46% 32% at 50% 24%, rgba(255, 201, 64, 0.12) 0%, rgba(237, 233, 251, 0) 70%),
     var(--bg-cream);
 }
 
@@ -98,14 +100,17 @@ html.lenis body {
   overflow: clip;
 }
 
+/* Dark purple heading typography */
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   letter-spacing: -0.015em;
-  color: var(--ink-primary);
+}
+main h1, main h2, main h3, main h4 {
+  color: #2B1B5E;
 }
 
 .text-gold-gradient {
-  background: var(--gradient-gold-text);
+  background: linear-gradient(125deg, #6C4FD9 0%, #5A3FC4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -118,7 +123,7 @@ h1, h2, h3, h4 {
   padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
-/* Gold gradient buttons */
+/* Buttons */
 .btn-gold {
   display: inline-flex;
   align-items: center;
@@ -127,23 +132,49 @@ h1, h2, h3, h4 {
   min-height: 44px;
   padding: 0.72rem 1.55rem;
   border-radius: 9999px;
-  background: var(--gradient-gold);
-  color: #1A1205;
-  font-weight: 600;
+  background: #FFC940;
+  color: #2B1B5E;
+  font-weight: 700;
   font-size: 0.92rem;
   line-height: 1.2;
-  border: 1px solid rgba(255, 240, 194, 0.45);
-  box-shadow: 0 10px 24px -12px rgba(176, 122, 34, 0.65);
+  border: 1px solid rgba(255, 226, 138, 0.8);
+  box-shadow: 0 10px 24px -10px rgba(230, 169, 23, 0.55);
   transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
   text-decoration: none;
   cursor: pointer;
 }
 .btn-gold:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.04);
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px -12px rgba(176, 122, 34, 0.72);
+  box-shadow: 0 14px 28px -10px rgba(230, 169, 23, 0.7);
 }
 
+.btn-peacock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.72rem 1.55rem;
+  border-radius: 9999px;
+  background: var(--gradient-purple);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  box-shadow: 0 10px 24px -10px rgba(90, 63, 196, 0.45);
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-peacock:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(90, 63, 196, 0.6);
+}
+
+/* Secondary button: crisp white with purple text & border */
 .btn-outline-gold {
   display: inline-flex;
   align-items: center;
@@ -152,38 +183,38 @@ h1, h2, h3, h4 {
   min-height: 44px;
   padding: 0.72rem 1.55rem;
   border-radius: 9999px;
-  background: rgba(255, 253, 249, 0.72);
-  color: var(--ink-primary);
+  background: #FFFFFF;
+  color: #5A3FC4;
   font-weight: 600;
   font-size: 0.92rem;
   line-height: 1.2;
-  border: 1.5px solid var(--border-gold);
+  border: 1.5px solid #6C4FD9;
   transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
   text-decoration: none;
   cursor: pointer;
 }
 .btn-outline-gold:hover {
-  background: var(--bg-card);
-  border-color: var(--gold-end);
+  background: #F5F2FD;
+  border-color: #5A3FC4;
   transform: translateY(-1px);
 }
 
-/* Lighter cream cards with very soft shadow */
+/* Clean white cards on light lavender background */
 .cream-card {
-  background-color: var(--bg-card);
+  background-color: #FFFFFF;
   border: 1px solid var(--border-soft);
   border-radius: 1.5rem;
   box-shadow: var(--shadow-card);
 }
 
 .cream-card-soft {
-  background-color: var(--bg-cream-light);
+  background: linear-gradient(145deg, #FFFFFF 0%, #F5F2FD 100%);
   border: 1px solid var(--border-soft);
   border-radius: 1.75rem;
   box-shadow: var(--shadow-card);
 }
 
-/* Foreground layering above the fixed WebGL coin */
+/* Foreground layering relative to the fixed WebGL coin */
 .coin-over {
   position: relative;
   z-index: 15;
@@ -193,13 +224,6 @@ h1, h2, h3, h4 {
   z-index: 5;
 }
 
-/* Gold line divider */
-.gold-rule {
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent 0%, var(--gold-start) 18%, var(--gold-end) 82%, transparent 100%);
-}
-
-/* Hide scrollbars cleanly for horizontal coin swipe on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -208,9 +232,8 @@ h1, h2, h3, h4 {
   scrollbar-width: none;
 }
 
-/* Accessible focus outline */
 :focus-visible {
-  outline: 2px solid var(--gold-end);
+  outline: 2.5px solid var(--turquoise);
   outline-offset: 2px;
 }
 
@@ -222,16 +245,13 @@ h1, h2, h3, h4 {
     box-shadow 240ms ease;
 }
 [data-site-header].header-scrolled {
-  background-color: rgba(244, 239, 230, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(176, 122, 34, 0.2);
-  box-shadow: 0 10px 28px -22px rgba(74, 52, 14, 0.35);
+  background-color: transparent;
 }
 [data-site-header].header-hidden {
   transform: translateY(-100%);
 }
 
-/* Round 3-step podium in hero */
+/* Round 3-step lavender & gold podium */
 .podium-stack {
   display: flex;
   flex-direction: column;
@@ -239,14 +259,14 @@ h1, h2, h3, h4 {
 }
 .podium-tier {
   border-radius: 9999px;
-  background: linear-gradient(180deg, #FFFDF8 0%, #EFE5D1 60%, #E0D2B6 100%);
-  border: 1px solid rgba(212, 168, 67, 0.35);
-  box-shadow: var(--shadow-podium), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  background: linear-gradient(180deg, #FFFFFF 0%, #E4DDF8 58%, #C9BDF5 100%);
+  border: 1px solid rgba(108, 79, 217, 0.25);
+  box-shadow: var(--shadow-podium), inset 0 2px 4px rgba(255, 255, 255, 0.85);
 }
 
-/* Secondary pages compatibility helpers */
+/* Secondary pages helpers */
 .surface-card {
-  background-color: var(--bg-card);
+  background-color: #FFFFFF;
   border: 1px solid var(--border-soft);
   border-radius: 1.5rem;
   box-shadow: var(--shadow-card);
@@ -259,11 +279,14 @@ h1, h2, h3, h4 {
   min-height: 44px;
   padding: 0.72rem 1.55rem;
   border-radius: 9999px;
-  background: var(--gradient-gold);
-  color: #1A1205;
+  background: var(--gradient-purple);
+  color: #FFFFFF;
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: none;
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
 }
 .btn-secondary {
   display: inline-flex;
@@ -273,15 +296,80 @@ h1, h2, h3, h4 {
   min-height: 44px;
   padding: 0.72rem 1.55rem;
   border-radius: 9999px;
-  background: rgba(255, 253, 249, 0.8);
-  color: var(--ink-primary);
+  background: #FFFFFF;
+  color: #5A3FC4;
   font-weight: 600;
   font-size: 0.92rem;
-  border: 1.5px solid var(--border-gold);
+  border: 1.5px solid #6C4FD9;
   text-decoration: none;
 }
 .bg-peacock-ocean {
-  background: linear-gradient(145deg, #1E1810 0%, #2C2113 52%, #1A140C 100%);
+  background: var(--gradient-peacock);
+}
+
+/* Ensure headings inside purple gradient sections & footer are crisp white / gold */
+footer h1, footer h2, footer h3, footer h4,
+.bg-peacock-ocean h1, .bg-peacock-ocean h2, .bg-peacock-ocean h3, .bg-peacock-ocean h4 {
+  color: #FFFFFF;
+}
+footer h3 {
+  color: #FFC940;
+}
+
+/* Rich burnished 24K dark gold tone for static coin artwork */
+.coin-rich {
+  filter: brightness(0.84) contrast(1.16) saturate(1.18) sepia(0.08);
+}
+
+/* Smooth motion & ambient animation utilities */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(var(--float-rot, 0deg));
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.coin-float {
+  animation: float-slow 4.6s ease-in-out infinite;
+}
+
+.coin-float-delay {
+  animation: float-slow 5.2s ease-in-out infinite 1.2s;
+}
+
+.glow-breathe {
+  animation: glow-breathe 5.5s ease-in-out infinite;
+}
+
+.card-lift {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(212, 168, 67, 0.55);
+}
+
+.card-lift:hover .card-media-zoom {
+  transform: scale(1.06);
+}
+.card-media-zoom {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -290,7 +378,15 @@ h1, h2, h3, h4 {
   }
   [data-site-header],
   .btn-gold,
-  .btn-outline-gold {
+  .btn-peacock,
+  .btn-outline-gold,
+  .card-lift,
+  .card-media-zoom {
     transition: none !important;
+  }
+  .coin-float,
+  .coin-float-delay,
+  .glow-breathe {
+    animation: none !important;
   }
 }

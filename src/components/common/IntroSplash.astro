@@ -1,0 +1,183 @@
+---
+// Cinematic once-per-session intro overlay showing day-by-day ₹10 savings growing into a gold biscuit & coin stack.
+---
+
+<div
+  id="kg-intro-splash"
+  class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top,#5A3FC4_0%,#2B1B5E_58%,#1A0F3E_100%)] text-white px-6 transition-all duration-700"
+  aria-label="KuberanGold introduction"
+  role="dialog"
+  aria-modal="true"
+>
+  <button
+    type="button"
+    id="kg-intro-skip"
+    class="absolute right-5 top-5 sm:right-8 sm:top-8 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/90 hover:bg-white/20 hover:text-white transition-colors cursor-pointer"
+  >
+    Skip →
+  </button>
+
+  <div class="relative flex flex-col items-center text-center max-w-md w-full">
+    <!-- Glow behind the growing stack -->
+    <div
+      class="pointer-events-none absolute top-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,201,64,0.36)_0%,transparent_70%)] blur-xl"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Brand eyebrow -->
+    <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#FFC940] mb-6">
+      KuberanGold · Digital Gold
+    </p>
+
+    <!-- Animated Gold Coin + 6-Biscuit Pyramid Stage -->
+    <div class="relative h-56 w-72 flex flex-col items-center justify-end mb-6">
+      <!-- Top Hero Coin (appears last once the stack is built) -->
+      <img
+        id="intro-coin"
+        src="/images/kuberangold-coin.webp"
+        alt="KuberanGold 24K coin"
+        width="104"
+        height="104"
+        class="intro-step h-24 w-24 object-contain mb-1 drop-shadow-[0_14px_30px_rgba(255,201,64,0.55)] opacity-0 scale-50 -translate-y-8 transition-all duration-500 ease-out"
+      />
+
+      <!-- 3-2-1 Gold Biscuit Stack -->
+      <div class="flex flex-col items-center select-none">
+        <svg class="absolute h-0 w-0" aria-hidden="true">
+          <defs>
+            <linearGradient id="inBarTop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFE89C" />
+              <stop offset="50%" stop-color="#F2C14E" />
+              <stop offset="100%" stop-color="#D49A24" />
+            </linearGradient>
+            <linearGradient id="inBarSide" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C98E1A" />
+              <stop offset="50%" stop-color="#E6B23A" />
+              <stop offset="100%" stop-color="#A87010" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Row 3 (Top: 1 biscuit) -->
+        <div class="intro-biscuit -mb-1.5 z-30 opacity-0 -translate-y-8 transition-all duration-300 ease-out" data-step="6">
+          <svg viewBox="0 0 112 34" class="w-24 h-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" fill="none">
+            <path d="M4 31 L16 8 Q19 3 26 3 L86 3 Q93 3 96 8 L108 31 Z" fill="url(#inBarSide)" stroke="#9A660D" stroke-width="1.2" />
+            <path d="M15 24 L22 9 Q24 6 29 6 L83 6 Q88 6 90 9 L97 24 Z" fill="url(#inBarTop)" stroke="#FFF2BE" stroke-width="0.9" stroke-opacity="0.78" />
+            <text x="56" y="19.5" text-anchor="middle" fill="#6E4406" font-family="DM Sans, sans-serif" font-size="8" font-weight="800" letter-spacing="1.2">24K</text>
+          </svg>
+        </div>
+
+        <!-- Row 2 (Middle: 2 biscuits) -->
+        <div class="flex items-center justify-center gap-1 -mb-1.5 z-20">
+          {[4, 5].map((step) => (
+            <div class="intro-biscuit opacity-0 -translate-y-8 transition-all duration-300 ease-out" data-step={step}>
+              <svg viewBox="0 0 112 34" class="w-24 h-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" fill="none">
+                <path d="M4 31 L16 8 Q19 3 26 3 L86 3 Q93 3 96 8 L108 31 Z" fill="url(#inBarSide)" stroke="#9A660D" stroke-width="1.2" />
+                <path d="M15 24 L22 9 Q24 6 29 6 L83 6 Q88 6 90 9 L97 24 Z" fill="url(#inBarTop)" stroke="#FFF2BE" stroke-width="0.9" stroke-opacity="0.78" />
+                <text x="56" y="19.5" text-anchor="middle" fill="#6E4406" font-family="DM Sans, sans-serif" font-size="8" font-weight="800" letter-spacing="1.2">999.9</text>
+              </svg>
+            </div>
+          ))}
+        </div>
+
+        <!-- Row 1 (Bottom: 3 biscuits) -->
+        <div class="flex items-center justify-center gap-1 z-10">
+          {[1, 2, 3].map((step) => (
+            <div class="intro-biscuit opacity-0 -translate-y-8 transition-all duration-300 ease-out" data-step={step}>
+              <svg viewBox="0 0 112 34" class="w-24 h-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]" fill="none">
+                <path d="M4 31 L16 8 Q19 3 26 3 L86 3 Q93 3 96 8 L108 31 Z" fill="url(#inBarSide)" stroke="#9A660D" stroke-width="1.2" />
+                <path d="M15 24 L22 9 Q24 6 29 6 L83 6 Q88 6 90 9 L97 24 Z" fill="url(#inBarTop)" stroke="#FFF2BE" stroke-width="0.9" stroke-opacity="0.78" />
+                <text x="56" y="19.5" text-anchor="middle" fill="#6E4406" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="800" letter-spacing="1">GOLD</text>
+              </svg>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Live growth badge -->
+    <div class="inline-flex items-center gap-2 rounded-full border border-[#FFC940]/40 bg-white/10 px-4 py-1.5 text-xs font-semibold text-[#FFE89C] mb-4 backdrop-blur-sm">
+      <span id="intro-day-label">Day 1 · ₹10 saved</span>
+    </div>
+
+    <!-- Dynamic Story Headline -->
+    <h2 id="intro-headline" class="font-heading text-2xl sm:text-3xl font-bold text-white leading-snug transition-opacity duration-300">
+      Save a little every day…
+    </h2>
+    <p class="mt-2 text-xs sm:text-sm text-[#DDD5F8]">
+      Watch daily ₹10 coins stack into real 24K gold wealth.
+    </p>
+
+    <!-- Progress bar -->
+    <div class="mt-6 h-1 w-48 overflow-hidden rounded-full bg-white/15">
+      <div id="intro-progress" class="h-full w-0 rounded-full bg-[#FFC940] transition-all duration-300 ease-out"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const splash = document.getElementById('kg-intro-splash');
+  const skipBtn = document.getElementById('kg-intro-skip');
+  const dayLabel = document.getElementById('intro-day-label');
+  const headline = document.getElementById('intro-headline');
+  const progress = document.getElementById('intro-progress');
+  const coin = document.getElementById('intro-coin');
+  const biscuits = Array.from(document.querySelectorAll<HTMLElement>('.intro-biscuit')).sort(
+    (a, b) => Number(a.dataset.step || 0) - Number(b.dataset.step || 0)
+  );
+
+  const dismiss = () => {
+    if (!splash) return;
+    try {
+      sessionStorage.setItem('kg_intro_seen', '1');
+    } catch {}
+    splash.style.opacity = '0';
+    splash.style.transform = 'translateY(-18px)';
+    splash.style.pointerEvents = 'none';
+    setTimeout(() => {
+      splash.remove();
+    }, 680);
+  };
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem('kg_intro_seen') === '1';
+  } catch {}
+
+  if (!splash || prefersReduced || alreadySeen) {
+    splash?.remove();
+  } else {
+    skipBtn?.addEventListener('click', dismiss);
+
+    const stages = [
+      { label: 'Day 1 · ₹10 saved', pct: '16%' },
+      { label: 'Day 7 · ₹70 saved', pct: '32%' },
+      { label: 'Day 30 · ₹300 saved', pct: '48%' },
+      { label: 'Month 3 · ₹900 saved', pct: '64%' },
+      { label: 'Month 6 · ₹1,800 saved', pct: '80%' },
+      { label: '1 Year · Bulk Gold Stack!', pct: '92%' },
+    ];
+
+    biscuits.forEach((bar, i) => {
+      setTimeout(() => {
+        bar.style.opacity = '1';
+        bar.style.transform = 'translateY(0)';
+        if (dayLabel && stages[i]) dayLabel.textContent = stages[i].label;
+        if (progress && stages[i]) progress.style.width = stages[i].pct;
+      }, 280 + i * 320);
+    });
+
+    setTimeout(() => {
+      if (coin) {
+        coin.style.opacity = '1';
+        coin.style.transform = 'translateY(0) scale(1)';
+      }
+      if (headline) headline.textContent = '…and build bulk 24K gold wealth.';
+      if (dayLabel) dayLabel.textContent = 'Welcome to KuberanGold ✨';
+      if (progress) progress.style.width = '100%';
+    }, 280 + biscuits.length * 320 + 180);
+
+    setTimeout(dismiss, 280 + biscuits.length * 320 + 1150);
+  }
+</script>

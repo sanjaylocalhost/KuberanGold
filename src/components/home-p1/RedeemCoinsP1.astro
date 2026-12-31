@@ -4,35 +4,40 @@ import { SITE } from '@/config/site';
 const coins = [
   {
     weight: '1 g',
-    label: '1 gram Gold Coin',
-    note: '[TODO] Confirm minting & packaging details',
+    label: '1g Lotus Gold Coin',
+    note: '24K · 999.9 pure KuberanGold embossed lotus coin',
+    image: '/images/1.jpeg',
+    round: true,
   },
   {
     weight: '2 g',
-    label: '2 gram Gold Coin',
-    note: '[TODO] Confirm minting & packaging details',
+    label: '2g Kubera Gold Coin',
+    note: '24K · 999.9 pure KuberanGold Lord Kubera coin',
+    image: '/images/2.jpeg',
+    round: true,
   },
   {
     weight: '5 g',
-    label: '5 gram Gold Coin',
-    note: '[TODO] Confirm minting & packaging details',
+    label: '5g KuberanGold Bar',
+    note: '24K · Front & back embossed bullion gold bar',
+    image: '/images/4.jpeg',
+    round: false,
   },
 ];
 ---
 
-<section id="redeem-section" class="relative py-20 sm:py-28 bg-[var(--bg-cream-light)] border-y border-[var(--border-soft)]">
+<section id="redeem-section" class="relative py-20 sm:py-28 bg-[#E4DDF8] border-y border-[#6C4FD9]/15">
   <div class="site-container">
-    <div class="coin-over flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div class="max-w-xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
-          Coins &amp; Bars
-        </p>
-        <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
-          Redeem into physical gold.
-        </h2>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a href={SITE.appLinks.store} class="btn-gold">Visit store</a>
+    <!-- Centred heading & buttons -->
+    <div class="coin-over text-center max-w-2xl mx-auto" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+        Coins &amp; Bars
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl text-[#2B1B5E]">
+        Redeem into physical gold.
+      </h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href={SITE.appLinks.store} class="btn-peacock">Visit store</a>
         <a href={SITE.appLinks.palace} class="btn-outline-gold">Kuberangold Palace</a>
       </div>
     </div>
@@ -43,29 +48,82 @@ const coins = [
       data-stagger-group="redeem"
     >
       {coins.map((coin) => (
-        <article class="stagger-card coin-over cream-card shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-7 flex flex-col items-center text-center">
-          <div class="relative flex h-44 w-44 items-center justify-center">
-            <div class="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,var(--gold-glow)_0%,transparent_72%)]" aria-hidden="true"></div>
+        <article class="stagger-card card-lift coin-over cream-card shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-6 sm:p-7 flex flex-col items-center text-center">
+          <div class="relative flex h-48 w-full items-center justify-center">
+            <div class="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,201,64,0.28)_0%,transparent_72%)]" aria-hidden="true"></div>
             <img
-              src="/images/kuberangold-coin.webp"
+              src={coin.image}
               alt={coin.label}
-              width="160"
-              height="160"
+              width="280"
+              height="200"
               loading="lazy"
               decoding="async"
-              class="relative h-36 w-36 object-contain drop-shadow-[0_18px_28px_rgba(176,122,34,0.34)]"
+              class={`card-media-zoom relative object-contain drop-shadow-[0_16px_26px_rgba(43,27,94,0.22)] ${
+                coin.round
+                  ? 'h-44 w-44 rounded-full'
+                  : 'h-44 w-full rounded-2xl object-cover'
+              }`}
             />
           </div>
-          <span class="mt-3 rounded-full bg-[var(--gold-start)]/15 px-3.5 py-1 text-xs font-bold text-[var(--gold-deep)]">
+          <span class="mt-4 rounded-full bg-[#6C4FD9]/12 border border-[#6C4FD9]/25 px-3.5 py-1 text-xs font-bold text-[#5A3FC4]">
             {coin.weight}
           </span>
-          <h3 class="mt-3 text-xl font-bold">{coin.label}</h3>
-          <p class="mt-2 text-xs text-[var(--ink-muted)]">{coin.note}</p>
+          <h3 class="mt-3 text-xl font-bold text-[#2B1B5E]">{coin.label}</h3>
+          <p class="mt-2 text-xs text-[#6A5C99]">{coin.note}</p>
           <a href={SITE.appLinks.store} class="btn-outline-gold mt-6 w-full text-sm">
             View in store
           </a>
         </article>
       ))}
+    </div>
+
+    <!-- Showcase strip highlighting the Dual Coin Pair (3.jpeg) & Signature Gift Box (5.jpeg) -->
+    <div class="mt-8 grid gap-6 md:grid-cols-2" data-stagger-group="redeem-showcase">
+      <article class="stagger-card card-lift coin-over cream-card overflow-hidden flex flex-col">
+        <div class="h-44 sm:h-48 w-full overflow-hidden bg-[#FFF6DF] p-3 flex items-center justify-center">
+          <img
+            src="/images/3.jpeg"
+            alt="KuberanGold 24K coin front and back featuring Lotus and Lord Kubera"
+            width="480"
+            height="200"
+            loading="lazy"
+            decoding="async"
+            class="card-media-zoom h-full w-auto max-w-full object-contain rounded-xl"
+          />
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6C4FD9]">Dual Embossed Design</p>
+            <h3 class="mt-0.5 text-base sm:text-lg font-bold text-[#2B1B5E]">Lotus &amp; Kubera Coin Edition</h3>
+          </div>
+          <a href={SITE.appLinks.store} class="btn-outline-gold !py-2 !px-4 !min-h-[38px] text-xs shrink-0">
+            Explore coins
+          </a>
+        </div>
+      </article>
+
+      <article class="stagger-card card-lift coin-over cream-card overflow-hidden flex flex-col">
+        <div class="h-44 sm:h-48 w-full overflow-hidden bg-[#FFF6DF] p-3 flex items-center justify-center">
+          <img
+            src="/images/5.jpeg"
+            alt="KuberanGold 24K gold bar in signature red velvet gift box"
+            width="480"
+            height="200"
+            loading="lazy"
+            decoding="async"
+            class="card-media-zoom h-full w-auto max-w-full object-contain rounded-xl"
+          />
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6C4FD9]">Gift Packaging</p>
+            <h3 class="mt-0.5 text-base sm:text-lg font-bold text-[#2B1B5E]">Signature KuberanGold Gift Box</h3>
+          </div>
+          <a href={SITE.appLinks.palace} class="btn-peacock !py-2 !px-4 !min-h-[38px] text-xs shrink-0">
+            Rediscover value
+          </a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

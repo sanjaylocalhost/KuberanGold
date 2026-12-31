@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import IntroSplash from '@/components/common/IntroSplash.astro';
 import TravellingCoin from '@/components/coin/TravellingCoin.astro';
 import HeroP1 from '@/components/home-p1/HeroP1.astro';
 import ThreeCardsP1 from '@/components/home-p1/ThreeCardsP1.astro';
@@ -20,6 +21,7 @@ import { SITE } from '@/config/site';
   faqs={HOME_FAQS}
   isHome={true}
 >
+  <IntroSplash />
   <TravellingCoin slot="coin" />
   <HeroP1 />
   <ThreeCardsP1 />
