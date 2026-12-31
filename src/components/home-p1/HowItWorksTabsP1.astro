@@ -1,0 +1,135 @@
+---
+// Inspired by myDigiGold tabbed "How it Works" (Buy | Redeem | SIP Plan) — light, neat, royal purple + gold.
+const tabs = [
+  {
+    id: 'buy',
+    label: 'Buy',
+    heading: 'Buying 24K Gold is now effortless',
+    steps: [
+      { title: 'Open an account', desc: 'Sign in with your mobile number and complete quick verification inside the app.' },
+      { title: 'Enter ₹ or grams', desc: 'Start with as little as ₹10 or choose the exact gram weight you want to own.' },
+      { title: 'Pay securely', desc: 'Complete payments smoothly via UPI, debit card, or net banking.' },
+      { title: 'View digital wallet', desc: 'Track your live holdings, receipts, and balance statements anytime.' },
+    ],
+  },
+  {
+    id: 'redeem',
+    label: 'Redeem',
+    heading: 'Redeem your gold anytime you choose',
+    steps: [
+      { title: 'Right live price', desc: 'See transparent live rates and applicable charges before confirming redemption.' },
+      { title: 'Coins, bars or palace', desc: 'Pick 1g, 2g, or 5g physical coins and bars, or explore Kuberangold Palace jewellery.' },
+      { title: 'Choose grams or value', desc: 'Select how much accumulated gold you want to convert into physical gold.' },
+      { title: 'Insured delivery', desc: 'Receive tamper-proof, securely packaged gold right at your doorstep.' },
+    ],
+  },
+  {
+    id: 'sip',
+    label: 'SIP Plan',
+    heading: 'Why start a KuberanGold SIP Plan',
+    steps: [
+      { title: 'Buy at live rates', desc: 'Accumulate 24K 999.9 pure gold steadily on a daily, weekly, or monthly schedule.' },
+      { title: 'Start from ₹10', desc: 'Build a meaningful gold habit starting at just ₹10 a day without stretching budgets.' },
+      { title: 'Secure vault storage', desc: 'Your gold holdings stay safely stored with insured custody partners.' },
+      { title: 'Plan big moments', desc: 'Prepare ahead for weddings, festivals, gifts, and family milestones.' },
+    ],
+  },
+];
+---
+
+<section id="how-tabs-section" class="relative py-16 sm:py-24 bg-[#EDE9FB]">
+  <div class="site-container">
+    <div class="coin-over text-center max-w-xl mx-auto mb-8" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+        How It Works
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl text-[#2B1B5E]">
+        Buy, redeem &amp; save your way
+      </h2>
+    </div>
+
+    <div class="coin-over rounded-3xl border border-[#6C4FD9]/18 bg-white shadow-[0_20px_50px_-28px_rgba(43,27,94,0.25)] overflow-hidden">
+      <!-- Tab buttons -->
+      <div class="grid grid-cols-3 bg-[#F5F2FD] border-b border-[#6C4FD9]/12" role="tablist" aria-label="How it works tabs">
+        {tabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-hw-tab={tab.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class={`hw-tab-btn min-h-[52px] px-3 py-3 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              idx === 0
+                ? 'bg-[linear-gradient(135deg,#6C4FD9_0%,#5A3FC4_100%)] text-white shadow-sm'
+                : 'text-[#4B3D7A] hover:text-[#2B1B5E] hover:bg-[#EDE9FB]/70'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Tab panels -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        {tabs.map((tab, idx) => (
+          <div
+            data-hw-panel={tab.id}
+            role="tabpanel"
+            class={idx === 0 ? 'block' : 'hidden'}
+          >
+            <div class="text-center max-w-2xl mx-auto">
+              <h3 class="font-heading text-2xl sm:text-3xl font-bold text-[#2B1B5E]">
+                {tab.heading}
+              </h3>
+              <div class="mx-auto mt-3 h-[3px] w-16 rounded-full bg-[#FFC940]" aria-hidden="true"></div>
+            </div>
+
+            <div class="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+              {tab.steps.map((step, sIdx) => (
+                <div class="flex flex-col items-center text-center">
+                  <div class="flex h-16 w-16 items-center justify-center rounded-full border border-[#6C4FD9]/15 bg-[#F7F5FD] shadow-sm font-heading text-lg font-bold text-[#6C4FD9]">
+                    0{sIdx + 1}
+                  </div>
+                  <h4 class="mt-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#2B1B5E]">
+                    {step.title}
+                  </h4>
+                  <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#4B3D7A]">
+                    {step.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-hw-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-hw-panel]');
+
+  const activeClasses = ['bg-[linear-gradient(135deg,#6C4FD9_0%,#5A3FC4_100%)]', 'text-white', 'shadow-sm'];
+  const idleClasses = ['text-[#4B3D7A]', 'hover:text-[#2B1B5E]', 'hover:bg-[#EDE9FB]/70'];
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.hwTab;
+      tabBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          b.classList.add(...activeClasses);
+          b.classList.remove(...idleClasses);
+        } else {
+          b.classList.remove(...activeClasses);
+          b.classList.add(...idleClasses);
+        }
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.hwPanel !== target);
+        p.classList.toggle('block', p.dataset.hwPanel === target);
+      });
+    });
+  });
+</script>

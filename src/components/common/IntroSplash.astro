@@ -135,6 +135,9 @@
     splash.style.transform = 'translateY(-18px)';
     splash.style.pointerEvents = 'none';
     setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('kg:intro-done'));
+    }, 260);
+    setTimeout(() => {
       splash.remove();
     }, 680);
   };
@@ -147,6 +150,7 @@
 
   if (!splash || prefersReduced || alreadySeen) {
     splash?.remove();
+    window.dispatchEvent(new CustomEvent('kg:intro-done'));
   } else {
     skipBtn?.addEventListener('click', dismiss);
 

@@ -79,13 +79,40 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Soft light lavender backdrop with subtle radial highlight */
+/* Soft spreading overhead light rays behind the navbar & hero (matching reference atmosphere) */
 .cream-rays-bg {
   position: relative;
   background:
-    radial-gradient(ellipse 78% 48% at 50% -6%, rgba(108, 79, 217, 0.14) 0%, rgba(237, 233, 251, 0) 70%),
-    radial-gradient(ellipse 46% 32% at 50% 24%, rgba(255, 201, 64, 0.12) 0%, rgba(237, 233, 251, 0) 70%),
+    radial-gradient(ellipse 68% 42% at 50% -4%, rgba(255, 255, 255, 0.88) 0%, rgba(237, 233, 251, 0) 72%),
+    radial-gradient(ellipse 52% 36% at 50% 18%, rgba(255, 201, 64, 0.14) 0%, rgba(237, 233, 251, 0) 70%),
+    conic-gradient(
+      from 146deg at 50% -26%,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.56) 9deg,
+      transparent 17deg,
+      rgba(255, 255, 255, 0.42) 25deg,
+      transparent 34deg,
+      rgba(255, 236, 179, 0.34) 41deg,
+      transparent 50deg,
+      rgba(255, 255, 255, 0.52) 58deg,
+      transparent 68deg,
+      rgba(255, 255, 255, 0.36) 76deg,
+      transparent 86deg
+    ),
     var(--bg-cream);
+}
+
+/* Dedicated subtle rays layer inside hero so the spread stays strong right behind the transparent navbar */
+.hero-light-rays {
+  background:
+    radial-gradient(ellipse 60% 48% at 50% 0%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 72%),
+    repeating-conic-gradient(
+      from -52deg at 50% -18%,
+      rgba(255, 255, 255, 0.38) 0deg 4deg,
+      rgba(255, 255, 255, 0) 4deg 11deg
+    );
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 58%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 58%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* Lenis smooth scroll helpers */
@@ -244,8 +271,17 @@ main h1, main h2, main h3, main h4 {
     border-color 240ms ease,
     box-shadow 240ms ease;
 }
-[data-site-header].header-scrolled {
+[data-site-header] .header-nav-bar {
   background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, backdrop-filter 260ms ease;
+}
+[data-site-header].header-scrolled .header-nav-bar {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-color: rgba(108, 79, 217, 0.16);
+  box-shadow: 0 12px 30px -18px rgba(43, 27, 94, 0.28);
 }
 [data-site-header].header-hidden {
   transform: translateY(-100%);

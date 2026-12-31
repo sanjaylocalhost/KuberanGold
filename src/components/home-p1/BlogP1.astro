@@ -25,26 +25,47 @@ const articles = [
     imageAlt: 'Classic brass balance scale holding a 24K gold coin and bar opposite a silver coin and bar',
   },
 ];
+const categories = ['All', 'Guide', 'SIP', 'Gold & Silver'];
 ---
 
-<section id="blog-section" class="relative py-16 sm:py-24 bg-[#E4DDF8] border-y border-[#6C4FD9]/15">
+<section id="blog-section" class="relative py-16 sm:py-24 bg-[#F7F5FD] border-y border-[#6C4FD9]/12">
   <div class="site-container">
-    <!-- Centred heading & button -->
+    <!-- Centred heading & Jar-style category filter pills -->
     <div class="coin-over text-center max-w-2xl mx-auto" data-reveal>
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
-        Journal
+        Knowledge Centre
       </p>
       <h2 class="mt-2 text-3xl font-bold sm:text-4xl text-[#2B1B5E]">
         From the KuberanGold blog
       </h2>
-      <div class="mt-5">
-        <a href="/faq" class="btn-outline-gold">Read all guides</a>
+      <p class="mt-2 text-sm text-[#4B3D7A]">
+        Everything you need to know about digital gold, silver, and steady SIP savings.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Blog categories">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-blog-filter={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`blog-filter-btn rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+              idx === 0
+                ? 'bg-[#6C4FD9] text-white shadow-sm'
+                : 'bg-white text-[#4B3D7A] border border-[#6C4FD9]/18 hover:border-[#6C4FD9]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
     </div>
 
     <div class="mt-10 grid gap-6 md:grid-cols-3" data-stagger-group="blog">
       {articles.map((article) => (
-        <article class="stagger-card card-lift coin-over cream-card overflow-hidden flex flex-col">
+        <article
+          data-blog-card
+          data-blog-tag={article.tag}
+          class="stagger-card card-lift coin-over cream-card overflow-hidden flex flex-col"
+        >
           <div class="h-48 w-full relative overflow-hidden bg-[#2B1B5E]">
             <img
               src={article.image}
@@ -78,5 +99,31 @@ const articles = [
         </article>
       ))}
     </div>
+
+    <div class="mt-10 text-center coin-over">
+      <a href="/faq" class="btn-peacock">View all guides</a>
+    </div>
   </div>
 </section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]');
+  const blogCards = document.querySelectorAll<HTMLElement>('[data-blog-card]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.blogFilter || 'All';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = active
+          ? 'blog-filter-btn rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer bg-[#6C4FD9] text-white shadow-sm'
+          : 'blog-filter-btn rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer bg-white text-[#4B3D7A] border border-[#6C4FD9]/18 hover:border-[#6C4FD9]';
+      });
+      blogCards.forEach((card) => {
+        const show = cat === 'All' || card.dataset.blogTag === cat;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    });
+  });
+</script>

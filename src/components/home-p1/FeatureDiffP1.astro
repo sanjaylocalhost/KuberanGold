@@ -1,0 +1,109 @@
+---
+// Inspired by AuraGold's "What Makes It Different?" — styled in clean LIGHT lavender & white (no dark block).
+const leftFeatures = [
+  {
+    eyebrow: 'Always Ready to Help',
+    title: 'Here When You Need Us',
+    desc: 'Get friendly support for your orders, SIP setup, and account questions anytime.',
+  },
+  {
+    eyebrow: 'Security First',
+    title: 'Protected Operations',
+    desc: 'Your holdings and account records are supported by secure, verified processes.',
+  },
+];
+
+const rightFeatures = [
+  {
+    eyebrow: 'Transparent Pricing',
+    title: 'Know the Price Upfront',
+    desc: 'View live gold and silver rates, taxes, and applicable charges before you buy.',
+  },
+  {
+    eyebrow: 'Holdings & Records',
+    title: 'Full Transaction History',
+    desc: 'Access digital receipts, gram balance, and complete purchase history anytime.',
+  },
+];
+---
+
+<section id="difference-section" class="relative py-16 sm:py-24 bg-[#EDE9FB]">
+  <div class="site-container">
+    <div class="coin-over text-center max-w-2xl mx-auto" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+        Why Choose Us
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-[2.6rem] text-[#2B1B5E]">
+        What Makes <span class="underline decoration-[#FFC940] decoration-4 underline-offset-4">KuberanGold</span> Different?
+      </h2>
+    </div>
+
+    <div class="mt-12 grid items-center gap-8 lg:grid-cols-12">
+      <!-- Left 2 feature cards -->
+      <div class="lg:col-span-4 space-y-5" data-stagger-group="diff-left">
+        {leftFeatures.map((feat, i) => (
+          <article class="stagger-card card-lift coin-over rounded-2xl border border-[#6C4FD9]/15 bg-white p-6 shadow-[0_14px_34px_-22px_rgba(43,27,94,0.18)]">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#EDE9FB] text-[#6C4FD9]">
+              {i === 0 ? (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              ) : (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 4v6c0 5.5-3.5 9.5-8 10-4.5-.5-8-4.5-8-10V6l8-4z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" stroke="#D49A24" />
+                </svg>
+              )}
+            </div>
+            <p class="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#6C4FD9]">{feat.eyebrow}</p>
+            <h3 class="mt-1 font-heading text-lg font-bold text-[#2B1B5E]">{feat.title}</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#4B3D7A]">{feat.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <!-- Center phone destination slot (#phone-travel-end) where the travelling phone lands -->
+      <div class="lg:col-span-4 flex items-center justify-center">
+        <div id="phone-travel-end" class="relative flex items-center justify-center min-h-[28rem] sm:min-h-[32rem]">
+          <div
+            class="glow-breathe pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(108,79,217,0.22)_0%,transparent_72%)]"
+            aria-hidden="true"
+          ></div>
+          <img
+            src="/images/first.png"
+            alt="KuberanGold mobile app dashboard"
+            width="250"
+            height="500"
+            loading="lazy"
+            decoding="async"
+            data-phone-end-fallback
+            class="coin-over w-56 sm:w-64 h-auto object-contain drop-shadow-[0_24px_42px_rgba(43,27,94,0.26)] transition-opacity duration-200"
+          />
+        </div>
+      </div>
+
+      <!-- Right 2 feature cards -->
+      <div class="lg:col-span-4 space-y-5" data-stagger-group="diff-right">
+        {rightFeatures.map((feat, i) => (
+          <article class="stagger-card card-lift coin-over rounded-2xl border border-[#6C4FD9]/15 bg-white p-6 shadow-[0_14px_34px_-22px_rgba(43,27,94,0.18)]">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF8E1] text-[#D49A24]">
+              {i === 0 ? (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              ) : (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M8 13h8M8 17h5" stroke="#6C4FD9" />
+                </svg>
+              )}
+            </div>
+            <p class="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#6C4FD9]">{feat.eyebrow}</p>
+            <h3 class="mt-1 font-heading text-lg font-bold text-[#2B1B5E]">{feat.title}</h3>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#4B3D7A]">{feat.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -4,8 +4,12 @@ import IntroSplash from '@/components/common/IntroSplash.astro';
 import TravellingCoin from '@/components/coin/TravellingCoin.astro';
 import HeroP1 from '@/components/home-p1/HeroP1.astro';
 import ThreeCardsP1 from '@/components/home-p1/ThreeCardsP1.astro';
+import SavingsOfferingsP1 from '@/components/home-p1/SavingsOfferingsP1.astro';
+import HowItWorksTabsP1 from '@/components/home-p1/HowItWorksTabsP1.astro';
+import ThreeStepsPhonesP1 from '@/components/home-p1/ThreeStepsPhonesP1.astro';
 import SafetyPinnedP1 from '@/components/home-p1/SafetyPinnedP1.astro';
 import AppPhonesP1 from '@/components/home-p1/AppPhonesP1.astro';
+import FeatureDiffP1 from '@/components/home-p1/FeatureDiffP1.astro';
 import RedeemCoinsP1 from '@/components/home-p1/RedeemCoinsP1.astro';
 import PartnersP1 from '@/components/home-p1/PartnersP1.astro';
 import BlogP1 from '@/components/home-p1/BlogP1.astro';
@@ -23,10 +27,24 @@ import { SITE } from '@/config/site';
 >
   <IntroSplash />
   <TravellingCoin slot="coin" />
+  <!-- Fixed travelling mobile mockup that takes over the baton between AppPhones and FeatureDiff -->
+  <img
+    id="travelling-phone"
+    src="/images/first.png"
+    alt=""
+    aria-hidden="true"
+    width="260"
+    height="520"
+    class="pointer-events-none fixed left-0 top-0 z-[18] h-auto w-48 sm:w-56 md:w-64 opacity-0 object-contain drop-shadow-[0_30px_54px_rgba(43,27,94,0.34)] will-change-transform"
+  />
   <HeroP1 />
   <ThreeCardsP1 />
-  <SafetyPinnedP1 />
+  <SavingsOfferingsP1 />
+  <HowItWorksTabsP1 />
+  <ThreeStepsPhonesP1 />
   <AppPhonesP1 />
+  <FeatureDiffP1 />
+  <SafetyPinnedP1 />
   <RedeemCoinsP1 />
   <PartnersP1 />
   <BlogP1 />

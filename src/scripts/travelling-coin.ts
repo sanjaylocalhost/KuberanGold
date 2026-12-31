@@ -137,6 +137,31 @@ export function initTravellingCoin() {
     });
   });
 
+  // Dynamic scroll-driven motion for phone mockups (glide, subtle tilt & scale as you scroll through phone sections!)
+  document.querySelectorAll<HTMLElement>('[data-phone-scroll]').forEach((el) => {
+    const dir = el.dataset.phoneScroll || 'center';
+    const xFrom = dir === 'left' ? -22 : dir === 'right' ? 22 : 0;
+    const rotFrom = dir === 'left' ? -4 : dir === 'right' ? 4 : -2;
+    const rotTo = dir === 'left' ? 1.5 : dir === 'right' ? -1.5 : 2;
+    gsap.fromTo(
+      el,
+      { x: xFrom, y: 36, rotation: rotFrom, scale: 0.94 },
+      {
+        x: 0,
+        y: -26,
+        rotation: rotTo,
+        scale: 1.03,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el.closest('section') || el,
+          start: 'top 92%',
+          end: 'bottom 12%',
+          scrub: 0.85,
+        },
+      }
+    );
+  });
+
   // Pinned horizontal scroll for the Safety section on desktop (>= 768px)
   const safetySection = document.getElementById('safety-section');
   const safetyTrack = document.getElementById('safety-track');
@@ -268,6 +293,12 @@ export function initTravellingCoin() {
   const safetyBiscuits = Array.from(document.querySelectorAll<HTMLElement>('.safety-gold-biscuit'));
   const footerEl = document.getElementById('coin-footer-anchor');
 
+  // Travelling mobile mockup baton handoff (AppPhones -> FeatureDiff -> hand back to 3D coin!)
+  const travellingPhone = document.getElementById('travelling-phone') as HTMLImageElement | null;
+  const phoneStartEl = document.getElementById('phone-travel-start');
+  const phoneEndEl = document.getElementById('phone-travel-end');
+  const phoneEndFallback = document.querySelector<HTMLElement>('[data-phone-end-fallback]');
+
   const worldFromViewport = (pxX: number, pxY: number) => {
     const ndcX = (pxX / window.innerWidth) * 2 - 1;
     const ndcY = -(pxY / window.innerHeight) * 2 + 1;
@@ -294,13 +325,20 @@ export function initTravellingCoin() {
   const clock = new THREE.Clock();
 
   // Sequential hero intro: 6 gold biscuits stack in a 3-2-1 triangle pyramid, THEN the 3D coin appears!
+  // Triggered right AFTER the IntroSplash dismisses so the user watches it play live on the hero too.
   const heroCoinIntro = { progress: 0 };
   const heroBiscuits = Array.from(document.querySelectorAll<HTMLElement>('.hero-biscuit'))
     .sort((a, b) => Number(a.dataset.biscuitOrder || 0) - Number(b.dataset.biscuitOrder || 0));
 
-  if (heroBiscuits.length > 0) {
-    gsap.set(heroBiscuits, { y: -38, opacity: 0, scale: 0.92 });
-    const introTl = gsap.timeline({ delay: 0.1 });
+  let heroIntroPlayed = false;
+  const playHeroBiscuitIntro = () => {
+    if (heroIntroPlayed) return;
+    heroIntroPlayed = true;
+    if (heroBiscuits.length === 0) {
+      heroCoinIntro.progress = 1;
+      return;
+    }
+    const introTl = gsap.timeline({ delay: 0.08 });
     heroBiscuits.forEach((biscuit, idx) => {
       introTl.to(
         biscuit,
@@ -323,6 +361,30 @@ export function initTravellingCoin() {
       },
       '+=0.06'
     );
+  };
+
+  if (heroBiscuits.length > 0) {
+    gsap.set(heroBiscuits, { y: -38, opacity: 0, scale: 0.92 });
+    const splashEl = document.getElementById('kg-intro-splash');
+    if (splashEl) {
+      window.addEventListener('kg:intro-done', playHeroBiscuitIntro, { once: true });
+      // Safety fallback if intro already dismissed before this listener attached
+      setTimeout(() => {
+        if (!document.getElementById('kg-intro-splash')) playHeroBiscuitIntro();
+      }, 300);
+    } else {
+      playHeroBiscuitIntro();
+    }
+    // If user scrolls down before intro finishes, immediately show biscuits & full coin so travel never stalls
+    const forceShowOnScroll = () => {
+      if (window.scrollY > 40 && heroCoinIntro.progress < 1) {
+        gsap.set(heroBiscuits, { y: 0, opacity: 1, scale: 1 });
+        heroCoinIntro.progress = 1;
+        heroIntroPlayed = true;
+        window.removeEventListener('scroll', forceShowOnScroll);
+      }
+    };
+    window.addEventListener('scroll', forceShowOnScroll, { passive: true });
   } else {
     heroCoinIntro.progress = 1;
   }
@@ -361,6 +423,41 @@ export function initTravellingCoin() {
     const safetyRect = safetySectionEl ? safetySectionEl.getBoundingClientRect() : null;
     const mobileSafetyActive =
       isMobile && safetyRect ? safetyRect.top < vh * 0.72 && safetyRect.bottom > vh * 0.28 : false;
+
+    // Determine whether the travelling phone currently holds the baton (AppPhones -> FeatureDiff)
+    const appSecEl = document.getElementById('app-section');
+    const diffSecEl = document.getElementById('difference-section');
+    const appSecRect = appSecEl ? appSecEl.getBoundingClientRect() : null;
+    const diffSecRect = diffSecEl ? diffSecEl.getBoundingClientRect() : null;
+    const phoneBatonActive =
+      !!(travellingPhone && phoneStartEl && phoneEndEl && appSecRect && diffSecRect) &&
+      appSecRect.top < vh * 0.65 &&
+      diffSecRect.bottom > vh * 0.35;
+
+    if (travellingPhone && phoneStartEl && phoneEndEl) {
+      if (phoneBatonActive) {
+        const sr = phoneStartEl.getBoundingClientRect();
+        const er = phoneEndEl.getBoundingClientRect();
+        const sx = sr.left + sr.width / 2;
+        const sy = sr.top + sr.height / 2;
+        const ex = er.left + er.width / 2;
+        const ey = er.top + er.height / 2;
+
+        // Smooth 0 -> 1 progress from AppPhones center down into FeatureDiff center
+        const travelP = smoothstep((vh * 0.52 - sy) / Math.max(1, ey - sy));
+        const px = lerp(sx, ex, travelP);
+        const py = lerp(sy, ey, travelP);
+        const pScale = lerp(0.86, 1.0, travelP);
+        const pRot = lerp(-5, 0, travelP) + Math.sin(travelP * Math.PI) * 3;
+
+        travellingPhone.style.opacity = '1';
+        travellingPhone.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%) scale(${pScale}) rotate(${pRot}deg)`;
+        if (phoneEndFallback) phoneEndFallback.style.opacity = '0';
+      } else {
+        travellingPhone.style.opacity = '0';
+        if (phoneEndFallback) phoneEndFallback.style.opacity = '1';
+      }
+    }
 
     if (footerR && (footerR.top < vh * 0.96 || scrollRemaining < vh * 0.22)) {
       // PHASE 5: Footer — spin smoothly into the open palm and lock dead-center above #SAVEINGOLD!
@@ -457,11 +554,11 @@ export function initTravellingCoin() {
         rotY += (1 - intro) * Math.PI * 1.1;
       }
     } else {
-      // PHASE 4: Travel smoothly in a graceful S-curve down between App, Redeem, Partners, Blog, Final card
+      // PHASE 4: Travel smoothly between non-phone sections; tuck aside while the phone holds the baton!
       const scrollFrac = clamp01(window.scrollY / docMax);
       targetX = vw * 0.5 + Math.sin(scrollFrac * Math.PI * 4) * (vw * 0.045);
       targetY = vh * 0.46 + Math.sin(scrollFrac * Math.PI * 5) * (vh * 0.07);
-      sizePx = travelSize;
+      sizePx = phoneBatonActive ? 0.01 : travelSize;
       rotY = scrollFrac * Math.PI * 8;
       rotZ = Math.sin(scrollFrac * Math.PI * 4) * 0.16;
     }

@@ -1,0 +1,70 @@
+---
+// Inspired by PhonePe Gold Saving Offerings — adapted to our clean LIGHT lavender + royal purple + gold theme.
+const offerings = [
+  {
+    title: 'Daily Savings',
+    text: 'Start saving as low as ₹10 per day. Set up once and watch your 24K gold grow automatically. Pause, stop, or withdraw anytime.',
+    icon: 'jar',
+  },
+  {
+    title: 'Monthly Gold SIP',
+    text: 'Save monthly and build steadily with gold. Pick your preferred amount and date, and let KuberanGold handle the rest.',
+    icon: 'sip',
+  },
+  {
+    title: 'Buy Gold One Time',
+    text: 'Buy gold whenever it feels right — festivals, bonuses, celebrations, or just because. No lock-in commitment required.',
+    icon: 'onetime',
+  },
+];
+---
+
+<section id="offerings-section" class="relative py-16 sm:py-24 bg-[#F7F5FD] border-y border-[#6C4FD9]/12">
+  <div class="site-container">
+    <div class="coin-over text-center max-w-2xl mx-auto" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+        Flexible Plans
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-[2.6rem] text-[#2B1B5E]">
+        KuberanGold Saving Offerings
+      </h2>
+      <!-- Neat gold dotted divider -->
+      <div class="mt-5 flex items-center justify-center gap-2" aria-hidden="true">
+        {Array.from({ length: 11 }).map(() => (
+          <span class="h-1.5 w-1.5 rounded-full bg-[#FFC940]"></span>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3" data-stagger-group="offerings">
+      {offerings.map((item) => (
+        <article class="stagger-card card-lift coin-over rounded-2xl border border-[#6C4FD9]/20 bg-white p-8 text-center flex flex-col items-center shadow-[0_14px_34px_-22px_rgba(43,27,94,0.18)]">
+          <div class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#FFC940]/70 bg-[#FFF8E1] text-[#6C4FD9]">
+            {item.icon === 'jar' && (
+              <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5h8M9 5V3h6v2M7 9a5 5 0 0 0 10 0v9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V9z" />
+                <circle cx="12" cy="14" r="2.2" stroke="#D49A24" />
+              </svg>
+            )}
+            {item.icon === 'sip' && (
+              <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5 4 4 7-7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 9h4v4" stroke="#D49A24" />
+                <path stroke-linecap="round" d="M4 20h16" />
+              </svg>
+            )}
+            {item.icon === 'onetime' && (
+              <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="15" rx="3" />
+                <path stroke-linecap="round" d="M8 3v4M16 3v4M4 10h16" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15l2 2 4-4" stroke="#D49A24" />
+              </svg>
+            )}
+          </div>
+          <h3 class="mt-5 font-heading text-xl font-bold text-[#2B1B5E]">{item.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#4B3D7A]">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

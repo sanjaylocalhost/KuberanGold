@@ -26,13 +26,13 @@
         <div class="hidden lg:block mt-4 h-[1.5px] w-full bg-[linear-gradient(90deg,transparent,var(--gold-start))]" aria-hidden="true"></div>
       </div>
 
-      <!-- Two phones side by side (second.png & third.png) -->
+      <!-- Two phones parted gently with a center launch anchor (#phone-travel-start) for the travelling phone -->
       <div id="app-phones-anchor" class="lg:col-span-6 relative flex items-center justify-center gap-3 sm:gap-5 order-1 lg:order-2">
         <div
           class="glow-breathe pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(108,79,217,0.22)_0%,transparent_70%)]"
           aria-hidden="true"
         ></div>
-        <div data-parallax="-18" class="coin-over relative z-10 w-[46%] max-w-[14rem] sm:max-w-[15rem]">
+        <div data-parallax="-14" class="coin-over relative z-10 w-[44%] max-w-[13rem] sm:max-w-[14rem]">
           <img
             src="/images/second.png"
             alt="KuberanGold Gold and Silver Store mobile screen"
@@ -40,10 +40,16 @@
             height="480"
             loading="lazy"
             decoding="async"
-            class="coin-float w-full h-auto object-contain drop-shadow-[0_24px_40px_rgba(43,27,94,0.28)] -rotate-1"
+            class="w-full h-auto object-contain drop-shadow-[0_24px_40px_rgba(43,27,94,0.24)] -rotate-3 opacity-95"
           />
         </div>
-        <div data-parallax="16" class="coin-over relative z-10 w-[46%] max-w-[14rem] sm:max-w-[15rem] translate-y-4 sm:translate-y-6">
+        <!-- Center anchor where the travelling mobile mockup starts its downward journey -->
+        <div
+          id="phone-travel-start"
+          class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[22rem] w-[11rem] sm:h-[26rem] sm:w-[13rem]"
+          aria-hidden="true"
+        ></div>
+        <div data-parallax="14" class="coin-over relative z-10 w-[44%] max-w-[13rem] sm:max-w-[14rem] translate-y-4 sm:translate-y-6">
           <img
             src="/images/third.png"
             alt="KuberanGold Buy Gold SIP mobile screen"
@@ -51,7 +57,7 @@
             height="480"
             loading="lazy"
             decoding="async"
-            class="coin-float-delay w-full h-auto object-contain drop-shadow-[0_24px_40px_rgba(43,27,94,0.28)] rotate-1"
+            class="w-full h-auto object-contain drop-shadow-[0_24px_40px_rgba(43,27,94,0.24)] rotate-3 opacity-95"
           />
         </div>
       </div>

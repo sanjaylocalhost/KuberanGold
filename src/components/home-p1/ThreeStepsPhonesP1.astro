@@ -1,0 +1,77 @@
+---
+// Inspired by Jar's "Savings Made Simple in 3 Steps!" with 3 phones & connected 1–2–3 timeline.
+const steps = [
+  {
+    num: '1',
+    title: 'Select Your Amount',
+    desc: 'Choose how much you want to save — starting from just ₹10 a day.',
+    image: '/images/first.png',
+    alt: 'KuberanGold Home screen showing daily ₹10 gold saving',
+  },
+  {
+    num: '2',
+    title: 'Choose Savings Option',
+    desc: 'Pick Daily, Weekly, Monthly SIP, or One-time Buy with live rates.',
+    image: '/images/third.png',
+    alt: 'KuberanGold Buy Gold SIP setup screen',
+  },
+  {
+    num: '3',
+    title: 'Enjoy 24K Gold!',
+    desc: 'Watch your savings grow safely and redeem into coins or bars anytime.',
+    image: '/images/second.png',
+    alt: 'KuberanGold Gold and Silver Store screen',
+  },
+];
+---
+
+<section id="three-steps-section" class="relative py-16 sm:py-24 bg-[#F7F5FD] border-y border-[#6C4FD9]/12">
+  <div class="site-container">
+    <div class="coin-over text-center max-w-2xl mx-auto" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#6C4FD9]">
+        Quick Start
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-[2.6rem] text-[#2B1B5E]">
+        Savings Made Simple in 3 Steps!
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-3 items-start" data-stagger-group="three-steps">
+      {steps.map((step, idx) => (
+        <article class="stagger-card coin-over flex flex-col items-center text-center group">
+          <div class="relative w-48 sm:w-52 overflow-hidden rounded-t-[2rem] pt-1" data-phone-scroll={idx === 1 ? 'center' : idx === 0 ? 'left' : 'right'}>
+            <img
+              src={step.image}
+              alt={step.alt}
+              width="220"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              class="card-media-zoom mx-auto h-64 w-auto object-contain object-top drop-shadow-[0_18px_28px_rgba(43,27,94,0.2)]"
+            />
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F7F5FD] via-[#F7F5FD]/80 to-transparent"
+              aria-hidden="true"
+            ></div>
+          </div>
+
+          <!-- Numbered timeline marker -->
+          <div class="relative mt-2 flex w-full items-center justify-center">
+            {idx > 0 && (
+              <div class="hidden md:block absolute right-1/2 left-0 top-1/2 h-[2px] -translate-y-1/2 bg-[#6C4FD9]/25" aria-hidden="true"></div>
+            )}
+            {idx < steps.length - 1 && (
+              <div class="hidden md:block absolute left-1/2 right-0 top-1/2 h-[2px] -translate-y-1/2 bg-[#6C4FD9]/25" aria-hidden="true"></div>
+            )}
+            <span class="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#6C4FD9] text-sm font-bold text-white shadow-md group-hover:bg-[#FFC940] group-hover:text-[#2B1B5E] transition-colors">
+              {step.num}
+            </span>
+          </div>
+
+          <h3 class="mt-4 font-heading text-lg font-bold text-[#2B1B5E]">{step.title}</h3>
+          <p class="mt-1.5 max-w-xs text-xs sm:text-sm text-[#4B3D7A] leading-relaxed">{step.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
