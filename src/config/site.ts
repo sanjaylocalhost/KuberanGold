@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'Buy, hold, sell, and build savings in digital gold and silver in India with Kuberangold. Explore SIP from ₹10, coins and bars, and Kuberangold Palace jewellery.',
   locale: 'en_IN',
-  themeColor: '#015253',
+  themeColor: '#2B1B5E',
   /**
    * Existing Next.js application URLs.
    * Update APP_BASE_URL if the authenticated app lives on a subdomain (e.g. https://app.kuberangold.com).
