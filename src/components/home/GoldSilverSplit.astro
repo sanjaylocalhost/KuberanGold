@@ -1,0 +1,65 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<section id="gold-and-silver" data-coin-section="metals" class="py-16 sm:py-24">
+  <div class="site-container coin-safe-layer">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#037282]">Two Precious Metals</p>
+      <h2 class="mt-2 text-3xl font-bold text-[#015253] sm:text-4xl">
+        Gold and silver, side by side.
+      </h2>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <!-- Gold card -->
+      <article class="rounded-3xl bg-peacock-ocean p-8 sm:p-10 text-[#FAF7F0] flex flex-col justify-between shadow-xl">
+        <div>
+          <span class="inline-flex rounded-full bg-[#C9A24B]/20 px-3.5 py-1 text-xs font-semibold text-[#E8CB7D]">
+            Digital Gold
+          </span>
+          <h3 class="mt-5 text-3xl font-bold text-[#FAF7F0]">Save in gold</h3>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#D4E6E4]">
+            Buy digital gold in rupees or grams and follow live pricing directly from the Kuberangold rate feed.
+            [TODO] Add verified purity specification.
+          </p>
+          <p class="mt-6 text-xs uppercase tracking-wider text-[#9CC2BE]">Current rate</p>
+          <p class="mt-1 font-heading text-2xl font-bold text-[#E8CB7D]" data-live-gold>
+            Rate unavailable
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={SITE.appLinks.buyGold} class="btn-gold">Buy gold</a>
+          <a
+            href="/gold"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#88BCB7]/60 px-6 text-sm font-semibold text-[#FAF7F0] hover:bg-white/10 transition-colors"
+          >
+            Learn more
+          </a>
+        </div>
+      </article>
+
+      <!-- Silver card -->
+      <article class="rounded-3xl border border-[#2B9392]/35 bg-white p-8 sm:p-10 flex flex-col justify-between shadow-lg">
+        <div>
+          <span class="inline-flex rounded-full bg-[#68AFA9]/20 px-3.5 py-1 text-xs font-semibold text-[#015253]">
+            Digital Silver
+          </span>
+          <h3 class="mt-5 text-3xl font-bold text-[#015253]">Save in silver</h3>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#3A5457]">
+            Diversify your precious metal habit with digital silver alongside gold in one unified account experience.
+            [TODO] Add verified purity specification.
+          </p>
+          <p class="mt-6 text-xs uppercase tracking-wider text-[#3A5457]">Current rate</p>
+          <p class="mt-1 font-heading text-2xl font-bold text-[#015253]" data-live-silver>
+            Rate unavailable
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={SITE.appLinks.buySilver} class="btn-primary">Buy silver</a>
+          <a href="/silver" class="btn-secondary">Learn more</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

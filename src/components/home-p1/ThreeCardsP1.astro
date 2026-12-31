@@ -1,0 +1,67 @@
+---
+// Three cards section. Middle card holds #coin-card-anchor where the travelling 3D coin shrinks and lands.
+---
+
+<section id="three-cards" class="relative py-20 sm:py-28">
+  <div class="site-container">
+    <div class="coin-over text-center max-w-2xl mx-auto">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
+        Why KuberanGold
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
+        Built for simple, steady saving.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <!-- Left card: recycle icon -->
+      <article class="cream-card coin-over p-8 text-center flex flex-col items-center">
+        <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--bg-card-soft)] border border-[var(--border-gold)]/60">
+          <svg class="h-10 w-10 text-[var(--gold-end)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5M11 19h8.2a1.8 1.8 0 0 0 1.565-.885 1.8 1.8 0 0 0-.01-1.785L16.5 9.5m-4.5-6L9.5 7.5m2.5-4 2.5 4M12 3.5V1" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m14 16-3 3 3 3" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold">Buy, hold &amp; sell</h3>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Move smoothly between buying, holding, and selling digital gold and silver from your existing account.
+        </p>
+      </article>
+
+      <!-- Middle card: exact landing slot for the travelling 3D KuberanGold coin -->
+      <article class="cream-card p-8 text-center flex flex-col items-center border-[var(--border-gold)]">
+        <div
+          id="coin-card-anchor"
+          class="relative flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--bg-card-soft)] border border-[var(--border-gold)]"
+        >
+          <img
+            src="/images/kuberangold-coin.webp"
+            alt="KuberanGold coin icon"
+            width="64"
+            height="64"
+            class="h-14 w-14 object-contain transition-opacity duration-300"
+            data-coin-card-fallback
+          />
+        </div>
+        <h3 class="coin-over mt-6 text-xl font-bold">Start from ₹10</h3>
+        <p class="coin-over mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Begin a gold or silver SIP with as little as ₹10 and build your balance gradually at your own pace.
+        </p>
+      </article>
+
+      <!-- Right card: bird icon -->
+      <article class="cream-card coin-over p-8 text-center flex flex-col items-center">
+        <div class="flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--bg-card-soft)] border border-[var(--border-gold)]/60">
+          <svg class="h-10 w-10 text-[var(--gold-end)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7h.01M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m20 7 2 .5-2 .5M10 18v3M14 17.75V21" />
+          </svg>
+        </div>
+        <h3 class="mt-6 text-xl font-bold">Freedom to redeem</h3>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          Explore physical coins and bars in the store or discover jewellery at Kuberangold Palace.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

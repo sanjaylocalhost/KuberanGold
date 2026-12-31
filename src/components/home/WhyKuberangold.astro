@@ -1,0 +1,56 @@
+---
+const cards = [
+  {
+    title: 'Simple digital access',
+    description:
+      'Buy, hold, and sell digital gold and silver from one place, connected directly to your existing Kuberangold account.',
+    tag: 'Convenient',
+  },
+  {
+    title: 'Start small with SIP',
+    description:
+      'Begin a gold or silver SIP starting from ₹10, making it easy to build a regular saving habit at your own pace.',
+    tag: 'From ₹10',
+  },
+  {
+    title: 'Digital to physical choices',
+    description:
+      'Move beyond screen balances with physical coins and bars from our store and jewellery collections at Kuberangold Palace.',
+    tag: 'Connected',
+  },
+];
+---
+
+<section id="why-kuberangold" data-coin-section="why" class="py-16 sm:py-24">
+  <div class="site-container coin-safe-layer">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#037282]">Why Kuberangold</p>
+      <h2 class="mt-2 text-3xl font-bold text-[#015253] sm:text-4xl">
+        A calmer way to save in gold and silver.
+      </h2>
+      <p class="mt-3 text-base text-[#3A5457]">
+        [TODO] Add verified custody, purity, and security highlights once confirmed by Kuberangold.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {cards.map((card, index) => (
+        <article class="surface-card p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#015253] text-sm font-bold text-[#E8CB7D]">
+                0{index + 1}
+              </span>
+              <span class="rounded-full bg-[#68AFA9]/20 px-3 py-1 text-xs font-semibold text-[#015253]">
+                {card.tag}
+              </span>
+            </div>
+            <h3 class="mt-6 text-xl font-bold text-[#015253]">{card.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#3A5457]">{card.description}</p>
+          </div>
+          <div class="mt-6 h-1 w-12 rounded-full bg-[#C9A24B]" aria-hidden="true"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

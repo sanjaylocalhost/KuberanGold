@@ -1,0 +1,71 @@
+---
+// App section: heading, two phones side by side, outer callout labels joined by thin gold lines.
+---
+
+<section id="app-section" class="relative py-20 sm:py-28 overflow-x-clip">
+  <div class="site-container">
+    <div class="coin-over text-center max-w-2xl mx-auto">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
+        The Experience
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
+        Live rates &amp; SIP, right in your pocket.
+      </h2>
+    </div>
+
+    <div class="mt-14 grid items-center gap-8 lg:grid-cols-12">
+      <!-- Outer callout left -->
+      <div class="coin-over lg:col-span-3 text-center lg:text-right order-2 lg:order-1">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--gold-deep)]">
+          Live Feed
+        </span>
+        <h3 class="mt-1.5 text-xl font-bold">Real-time rates</h3>
+        <p class="mt-2 text-sm text-[var(--ink-secondary)]">
+          Fetched from our live rates API with no stale or hardcoded prices.
+        </p>
+        <div class="hidden lg:block mt-4 h-[1.5px] w-full bg-[linear-gradient(90deg,transparent,var(--gold-start))]" aria-hidden="true"></div>
+      </div>
+
+      <!-- Two phones side by side -->
+      <div id="app-phones-anchor" class="lg:col-span-6 flex items-center justify-center gap-4 sm:gap-6 order-1 lg:order-2">
+        <div class="coin-over w-36 sm:w-48 rounded-[2rem] border-[6px] border-[#1A1610] bg-[#1A1610] p-1.5 shadow-[0_24px_48px_-20px_rgba(74,52,14,0.4)] -rotate-2">
+          <div class="rounded-[1.55rem] bg-[var(--bg-card)] p-3.5 sm:p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[var(--gold-deep)]">Gold</p>
+            <p class="mt-1 font-heading text-sm sm:text-lg font-bold text-[var(--ink-primary)]" data-live-gold>
+              Rate unavailable
+            </p>
+            <div class="mt-3 h-16 rounded-xl bg-[linear-gradient(135deg,rgba(212,168,67,0.22),rgba(176,122,34,0.08))] border border-[var(--border-gold)]/40"></div>
+            <div class="mt-3 h-7 rounded-full bg-[var(--gradient-gold)]"></div>
+          </div>
+        </div>
+
+        <div class="coin-over w-36 sm:w-48 rounded-[2rem] border-[6px] border-[#1A1610] bg-[#1A1610] p-1.5 shadow-[0_24px_48px_-20px_rgba(74,52,14,0.4)] rotate-2 translate-y-4">
+          <div class="rounded-[1.55rem] bg-[var(--bg-card)] p-3.5 sm:p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[var(--gold-deep)]">SIP</p>
+            <p class="mt-1 font-heading text-sm sm:text-lg font-bold text-[var(--ink-primary)]">
+              From ₹10
+            </p>
+            <div class="mt-3 space-y-1.5">
+              <div class="h-6 rounded-lg bg-[var(--bg-card-soft)] border border-[var(--border-soft)]"></div>
+              <div class="h-6 rounded-lg bg-[var(--bg-card-soft)] border border-[var(--border-soft)]"></div>
+              <div class="h-6 rounded-lg bg-[var(--bg-card-soft)] border border-[var(--border-soft)]"></div>
+            </div>
+            <div class="mt-3 h-7 rounded-full bg-[var(--footer-navy)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outer callout right -->
+      <div class="coin-over lg:col-span-3 text-center lg:text-left order-3">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--gold-deep)]">
+          Simple Habit
+        </span>
+        <h3 class="mt-1.5 text-xl font-bold">SIP from ₹10</h3>
+        <p class="mt-2 text-sm text-[var(--ink-secondary)]">
+          Automate small contributions in gold or silver directly inside the app.
+        </p>
+        <div class="hidden lg:block mt-4 h-[1.5px] w-full bg-[linear-gradient(90deg,var(--gold-start),transparent)]" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>

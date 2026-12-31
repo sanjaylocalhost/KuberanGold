@@ -1,0 +1,123 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<section
+  id="hero"
+  class="relative min-h-[calc(100vh-1rem)] pt-28 pb-14 lg:pt-32 lg:pb-16 flex flex-col justify-between overflow-x-clip"
+>
+  <div class="site-container grid items-center gap-10 lg:grid-cols-12">
+    <!-- Left: headline, short text, two buttons -->
+    <div class="coin-over lg:col-span-4 text-center lg:text-left">
+      <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border-gold)] bg-[var(--bg-card)]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--gold-deep)]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--gold-start)]" aria-hidden="true"></span>
+        Digital Gold &amp; Silver
+      </p>
+
+      <h1 class="mt-5 text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-[3.1rem]">
+        Start saving in <span class="text-gold-gradient">gold</span> with KuberanGold.
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)] max-w-md mx-auto lg:mx-0">
+        Buy, hold, and sell digital gold and silver in India. Start a SIP from ₹10 and explore
+        coins, bars, and Kuberangold Palace jewellery.
+      </p>
+
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+        <a href={SITE.appLinks.buyGold} class="btn-gold">Buy gold</a>
+        <a href="/sip" class="btn-outline-gold">Start SIP from ₹10</a>
+      </div>
+
+      <!-- Two badges bottom left -->
+      <div class="mt-8 flex flex-wrap justify-center gap-2.5 lg:justify-start">
+        <span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-card)]/90 px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-[var(--gold-start)]" aria-hidden="true"></span>
+          SIP from ₹10
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-card)]/90 px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-[var(--gold-end)]" aria-hidden="true"></span>
+          [TODO] Purity badge
+        </span>
+      </div>
+    </div>
+
+    <!-- Centre: coin floating above round 3-step podium -->
+    <div class="lg:col-span-4 flex flex-col items-center justify-center relative py-4 lg:py-0">
+      <div
+        id="coin-hero-anchor"
+        class="relative z-10 mb-2 flex h-44 w-44 sm:h-52 sm:w-52 items-center justify-center"
+        aria-hidden="true"
+      >
+        <img
+          src="/images/kuberangold-coin.webp"
+          alt="KuberanGold coin"
+          width="208"
+          height="208"
+          class="h-full w-full object-contain drop-shadow-[0_22px_36px_rgba(176,122,34,0.38)] transition-opacity duration-300"
+          data-coin-hero-fallback
+        />
+      </div>
+
+      <!-- Round 3-step podium -->
+      <div class="podium-stack -mt-4 select-none" aria-hidden="true">
+        <div class="podium-tier h-5 w-44 sm:w-52 z-30"></div>
+        <div class="podium-tier -mt-2 h-6 w-56 sm:w-64 z-20"></div>
+        <div class="podium-tier -mt-2 h-7 w-64 sm:w-72 z-10"></div>
+      </div>
+    </div>
+
+    <!-- Right: phone mockup -->
+    <div class="coin-over lg:col-span-4 flex justify-center lg:justify-end">
+      <div class="w-full max-w-[17rem] rounded-[2.4rem] border-[7px] border-[#1A1610] bg-[#1A1610] p-2 shadow-[0_28px_60px_-24px_rgba(74,52,14,0.42)]">
+        <div class="mx-auto mb-2 h-4 w-20 rounded-full bg-[#1A1610]"></div>
+        <div class="rounded-[1.9rem] bg-[var(--bg-cream-light)] p-4">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-xs font-bold text-[var(--ink-primary)]">KuberanGold</span>
+            <span class="rounded-full bg-[var(--gold-start)]/20 px-2 py-0.5 text-[10px] font-semibold text-[var(--gold-deep)]">
+              Live
+            </span>
+          </div>
+
+          <div class="mt-3 rounded-2xl bg-[linear-gradient(145deg,#241B10_0%,#3C2B14_100%)] p-3.5 text-white">
+            <p class="text-[10px] uppercase tracking-wider text-[var(--gold-light)]/85">Gold Rate</p>
+            <p class="mt-0.5 font-heading text-xl font-bold text-[var(--gold-light)]" data-live-gold>
+              Rate unavailable
+            </p>
+            <div class="mt-2.5 h-px bg-white/15"></div>
+            <p class="mt-2 text-[10px] uppercase tracking-wider text-white/70">Silver Rate</p>
+            <p class="font-heading text-base font-semibold text-white" data-live-silver>
+              Rate unavailable
+            </p>
+          </div>
+
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center justify-between rounded-xl border border-[var(--border-soft)] bg-white px-3 py-2 text-xs">
+              <span class="text-[var(--ink-secondary)]">Gold SIP</span>
+              <span class="font-semibold text-[var(--gold-deep)]">From ₹10</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-[var(--border-soft)] bg-white px-3 py-2 text-xs">
+              <span class="text-[var(--ink-secondary)]">Redeem</span>
+              <span class="font-semibold text-[var(--ink-primary)]">1g · 2g · 5g</span>
+            </div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <a href={SITE.appLinks.buyGold} class="btn-gold !min-h-[40px] !py-1.5 !px-3 text-xs">
+              Buy
+            </a>
+            <a href={SITE.appLinks.sellGold} class="btn-outline-gold !min-h-[40px] !py-1.5 !px-3 text-xs">
+              Sell
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Small hashtag line below -->
+  <div class="site-container mt-10 text-center">
+    <p class="text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)]">
+      #KuberanGold · #DigitalGoldIndia · #SIPFrom10
+    </p>
+  </div>
+</section>

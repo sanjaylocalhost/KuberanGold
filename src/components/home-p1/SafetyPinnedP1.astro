@@ -1,0 +1,133 @@
+---
+import { SITE } from '@/config/site';
+
+const slides = [
+  {
+    id: 'certificate',
+    title: 'Verified records',
+    objectLabel: 'Certificate Box',
+    text: 'Keep digital receipts and clear records for every transaction inside your Kuberangold account. [TODO] Add verified audit/certificate details.',
+  },
+  {
+    id: 'vault',
+    title: 'Dedicated custody',
+    objectLabel: 'Vault',
+    text: '[TODO] Add verified vault partner name, location, and physical storage protocols from kuberangold.com.',
+  },
+  {
+    id: 'shield',
+    title: 'Account protection',
+    objectLabel: 'Shield Medal',
+    text: 'All sign-in, buy, sell, and SIP actions stay safely inside your existing Kuberangold app. [TODO] Add verified insurance details.',
+  },
+  {
+    id: 'bars',
+    title: 'Physical backing',
+    objectLabel: 'Gold Bars',
+    text: 'Connect your digital habit to physical coins, bars, and Kuberangold Palace jewellery. [TODO] Add verified purity details.',
+  },
+];
+---
+
+<section
+  id="safety-section"
+  class="relative bg-[var(--bg-cream-light)] border-y border-[var(--border-soft)] overflow-x-clip"
+>
+  <!-- Fixed header block inside pinned desktop container -->
+  <div class="site-container pt-16 sm:pt-20 pb-8 coin-over">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
+          Trust &amp; Safety
+        </p>
+        <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
+          Designed around peace of mind.
+        </h2>
+      </div>
+      <a href="/about" class="btn-gold self-start sm:self-auto">Learn more</a>
+    </div>
+  </div>
+
+  <!-- Horizontal track on desktop (pinned via GSAP ScrollTrigger); vertical stack on mobile -->
+  <div class="relative pb-16 md:pb-24" id="safety-pin-viewport">
+    <div
+      id="safety-track"
+      class="flex flex-col gap-8 px-4 md:flex-row md:gap-0 md:px-0 md:w-[400vw]"
+    >
+      {slides.map((slide, idx) => (
+        <article
+          class="safety-slide cream-card md:rounded-none md:border-0 md:bg-transparent md:shadow-none p-7 md:p-0 md:w-screen md:shrink-0 md:flex md:items-center"
+          data-safety-slide={idx}
+        >
+          <div class="site-container grid items-center gap-8 md:grid-cols-12">
+            <!-- Title left -->
+            <div class="coin-over md:col-span-4 text-center md:text-left">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-deep)]">
+                0{idx + 1} / 04
+              </span>
+              <h3 class="mt-2 text-2xl font-bold sm:text-3xl">{slide.title}</h3>
+            </div>
+
+            <!-- Object on podium centre -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center relative">
+              <div class="coin-over flex h-36 w-36 sm:h-44 sm:w-44 items-center justify-center rounded-3xl border border-[var(--border-gold)] bg-white/95 shadow-[0_20px_42px_-20px_rgba(74,52,14,0.3)]">
+                {slide.id === 'certificate' && (
+                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Certificate box">
+                    <rect x="10" y="12" width="44" height="34" rx="5" />
+                    <path d="M18 24h28M18 32h18" stroke-linecap="round" />
+                    <circle cx="44" cy="40" r="8" fill="#F4EFE6" />
+                    <path d="M40 47v8l4-2.5 4 2.5v-8" />
+                  </svg>
+                )}
+                {slide.id === 'vault' && (
+                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Vault">
+                    <rect x="10" y="10" width="44" height="44" rx="6" />
+                    <circle cx="32" cy="32" r="12" />
+                    <path d="M32 20v24M20 32h24M23.5 23.5l17 17M40.5 23.5l-17 17" stroke-linecap="round" />
+                    <circle cx="32" cy="32" r="4" fill="#F4EFE6" />
+                  </svg>
+                )}
+                {slide.id === 'shield' && (
+                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Shield medal">
+                    <path d="M32 8 52 16v15c0 12.5-8.4 21.8-20 25-11.6-3.2-20-12.5-20-25V16L32 8z" />
+                    <path d="m23 32 6 6 12-13" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {slide.id === 'bars' && (
+                  <svg class="h-20 w-20 text-[var(--gold-end)]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Gold bars">
+                    <path d="M12 46h22l-4-12H16l-4 12zM30 46h22l-4-12H34l-4 12zM21 34h22l-4-12H25l-4 12z" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </div>
+              <div class="podium-stack mt-3" aria-hidden="true">
+                <div class="podium-tier h-4 w-36 sm:w-44"></div>
+                <div class="podium-tier -mt-1.5 h-5 w-48 sm:w-56"></div>
+              </div>
+              <span class="sr-only">{slide.objectLabel}</span>
+            </div>
+
+            <!-- Text right -->
+            <div class="coin-over md:col-span-4 text-center md:text-left">
+              <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
+                {slide.text}
+              </p>
+              <a
+                href={SITE.appLinks.buyGold}
+                class="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--gold-deep)] hover:underline underline-offset-4"
+              >
+                Explore in app →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Continuous thin gold line under all safety slides (coin rolls along this line on desktop!) -->
+    <div
+      id="safety-gold-line"
+      class="hidden md:block absolute left-0 right-0 bottom-12 h-[2px] bg-[linear-gradient(90deg,transparent_0%,var(--gold-start)_10%,var(--gold-end)_90%,transparent_100%)]"
+      aria-hidden="true"
+    ></div>
+  </div>
+</section>

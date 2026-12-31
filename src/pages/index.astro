@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TravellingCoin from '@/components/coin/TravellingCoin.astro';
+import HeroP1 from '@/components/home-p1/HeroP1.astro';
+import ThreeCardsP1 from '@/components/home-p1/ThreeCardsP1.astro';
+import SafetyPinnedP1 from '@/components/home-p1/SafetyPinnedP1.astro';
+import AppPhonesP1 from '@/components/home-p1/AppPhonesP1.astro';
+import RedeemCoinsP1 from '@/components/home-p1/RedeemCoinsP1.astro';
+import PartnersP1 from '@/components/home-p1/PartnersP1.astro';
+import BlogP1 from '@/components/home-p1/BlogP1.astro';
+import FinalCardP1 from '@/components/home-p1/FinalCardP1.astro';
+import { HOME_FAQS } from '@/data/faq';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="Kuberangold — Digital Gold & Silver Platform in India"
+  description={SITE.description}
+  canonicalPath="/"
+  faqs={HOME_FAQS}
+  isHome={true}
+>
+  <TravellingCoin slot="coin" />
+  <HeroP1 />
+  <ThreeCardsP1 />
+  <SafetyPinnedP1 />
+  <AppPhonesP1 />
+  <RedeemCoinsP1 />
+  <PartnersP1 />
+  <BlogP1 />
+  <FinalCardP1 />
+</BaseLayout>

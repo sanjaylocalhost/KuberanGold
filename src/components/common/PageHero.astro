@@ -1,0 +1,46 @@
+---
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { eyebrow, title, description, breadcrumbs } = Astro.props;
+---
+
+<section class="border-b border-[#2B9392]/20 bg-peacock-ocean py-14 sm:py-20 text-[#FAF7F0]">
+  <div class="site-container">
+    <nav aria-label="Breadcrumb" class="mb-5">
+      <ol class="flex flex-wrap items-center gap-2 text-xs text-[#B6DBD7]">
+        {breadcrumbs.map((item, idx) => (
+          <li class="inline-flex items-center gap-2">
+            {idx > 0 && <span aria-hidden="true">/</span>}
+            {idx === breadcrumbs.length - 1 ? (
+              <span class="font-semibold text-[#E8CB7D]" aria-current="page">
+                {item.name}
+              </span>
+            ) : (
+              <a href={item.url} class="hover:text-[#FAF7F0] underline-offset-4 hover:underline">
+                {item.name}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#E8CB7D]">{eyebrow}</p>
+    <h1 class="mt-2 max-w-3xl text-3xl font-bold leading-tight text-[#FAF7F0] sm:text-5xl">
+      {title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#D4E6E4] sm:text-lg">
+      {description}
+    </p>
+  </div>
+</section>

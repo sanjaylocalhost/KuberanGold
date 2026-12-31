@@ -1,0 +1,31 @@
+---
+const partners = [
+  'Partner Logo [TODO]',
+  'Vault Partner [TODO]',
+  'Payment Partner [TODO]',
+  'Logistics Partner [TODO]',
+  'Assay Partner [TODO]',
+];
+---
+
+<section id="partners-section" class="relative py-16 sm:py-24">
+  <div class="site-container text-center">
+    <div class="coin-over max-w-xl mx-auto">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
+        Ecosystem
+      </p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Trusted partners</h2>
+      <p class="mt-3 text-sm sm:text-base text-[var(--ink-secondary)]">
+        [TODO] Replace placeholders below with verified Kuberangold partner logos only.
+      </p>
+    </div>
+
+    <div class="coin-over mt-10 flex flex-wrap items-center justify-center gap-4">
+      {partners.map((label) => (
+        <div class="cream-card flex min-h-[60px] min-w-[160px] items-center justify-center rounded-2xl px-6 text-xs font-semibold tracking-wide text-[var(--ink-muted)]">
+          {label}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

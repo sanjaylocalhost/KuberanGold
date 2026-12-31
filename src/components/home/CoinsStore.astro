@@ -1,0 +1,61 @@
+---
+import { SITE } from '@/config/site';
+
+const items = [
+  {
+    title: 'Gold Coins',
+    subtitle: '[TODO] Confirm available weights & minting details',
+    accent: 'from-[#E8CB7D] to-[#C9A24B]',
+  },
+  {
+    title: 'Gold Bars',
+    subtitle: '[TODO] Confirm available bar denominations',
+    accent: 'from-[#DFBE6A] to-[#9E7522]',
+  },
+  {
+    title: 'Silver Coins & Bars',
+    subtitle: '[TODO] Confirm silver coin and bar range',
+    accent: 'from-[#DCE7E6] to-[#88BCB7]',
+  },
+];
+---
+
+<section id="coins-store" data-coin-section="store" class="py-16 sm:py-24">
+  <div class="site-container coin-safe-layer">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#037282]">Physical Collection</p>
+        <h2 class="mt-2 text-3xl font-bold text-[#015253] sm:text-4xl">Coins &amp; bars store</h2>
+        <p class="mt-2 max-w-xl text-sm text-[#3A5457]">
+          Explore physical coins and bars through the Kuberangold store.
+        </p>
+      </div>
+      <a href={SITE.appLinks.store} class="btn-primary self-start sm:self-auto">Visit store</a>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {items.map((item) => (
+        <article class="surface-card overflow-hidden flex flex-col">
+          <div class={`h-44 bg-gradient-to-br ${item.accent} flex items-center justify-center p-6`}>
+            <div class="h-24 w-24 rounded-full border-4 border-[#012B31]/20 bg-white/30 backdrop-blur-sm flex items-center justify-center shadow-inner">
+              <span class="font-heading text-4xl font-bold text-[#012B31]">K</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-[#015253]">{item.title}</h3>
+              <p class="mt-2 text-sm text-[#3A5457]">{item.subtitle}</p>
+            </div>
+            <a
+              href={SITE.appLinks.store}
+              class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#037282] hover:text-[#015253] min-h-[44px]"
+            >
+              Browse collection
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

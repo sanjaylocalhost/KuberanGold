@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import HowItWorksSection from '@/components/home/HowItWorks.astro';
+import { SITE } from '@/config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'How it works', url: '/how-it-works' },
+];
+---
+
+<BaseLayout
+  title="How Kuberangold Works — Buy, Hold & Sell"
+  description="Understand how to buy, hold, and sell digital gold and silver with Kuberangold, plus how the public site connects to your account app."
+  canonicalPath="/how-it-works"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="Step by Step"
+    title="How Kuberangold works"
+    description="Three straightforward steps—Buy, Hold, and Sell—connected seamlessly to your existing Kuberangold account."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <HowItWorksSection />
+
+  <section class="pb-20">
+    <div class="site-container">
+      <div class="surface-card p-8 sm:p-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-[#015253]">Ready to get started?</h2>
+          <p class="mt-2 text-sm text-[#3A5457]">
+            All Buy, Sell, SIP, and Sign in buttons link to your existing account flow.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href={SITE.appLinks.buyGold} class="btn-primary">Buy Gold</a>
+          <a href={SITE.appLinks.signIn} class="btn-secondary">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

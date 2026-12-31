@@ -1,0 +1,79 @@
+---
+import '@/styles/global.css';
+import SeoHead from '@/components/common/SeoHead.astro';
+import JsonLd from '@/components/common/JsonLd.astro';
+import Header from '@/components/common/Header.astro';
+import Footer from '@/components/common/Footer.astro';
+import type { FaqItem } from '@/data/faq';
+import { SITE } from '@/config/site';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
+  isHome?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs = [],
+  faqs = [],
+  isHome = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage="/images/kuberangold-coin.webp"
+    />
+    <JsonLd breadcrumbs={breadcrumbs} faqs={faqs} />
+  </head>
+  <body class="cream-rays-bg text-[var(--ink-primary)] antialiased">
+    {SITE.analytics.gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${SITE.analytics.gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+        ></iframe>
+      </noscript>
+    )}
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-[var(--gold-start)] focus:px-4 focus:py-2 focus:text-[#1A1205]"
+    >
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <slot name="coin" />
+
+    <main id="main-content" class={isHome ? 'relative' : 'relative pt-[4.5rem]'}>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import { initLiveRates } from '@/scripts/rates';
+      initLiveRates();
+    </script>
+  </body>
+</html>

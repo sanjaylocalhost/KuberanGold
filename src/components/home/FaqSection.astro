@@ -1,0 +1,40 @@
+---
+import { HOME_FAQS } from '@/data/faq';
+---
+
+<section id="faq" data-coin-section="faq" class="py-16 sm:py-24">
+  <div class="site-container coin-safe-layer max-w-3xl">
+    <div class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#037282]">Questions</p>
+      <h2 class="mt-2 text-3xl font-bold text-[#015253] sm:text-4xl">
+        Frequently asked questions
+      </h2>
+    </div>
+
+    <div class="mt-10 space-y-3">
+      {HOME_FAQS.map((item, idx) => (
+        <details
+          class="faq-item surface-card overflow-hidden transition-colors"
+          open={idx === 0}
+        >
+          <summary class="flex min-h-[58px] cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left font-heading text-base font-semibold text-[#015253] hover:bg-[#015253]/5">
+            <span>{item.question}</span>
+            <svg
+              class="faq-chevron h-5 w-5 shrink-0 text-[#037282] transition-transform duration-200"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="border-t border-[#2B9392]/15 px-6 py-4 text-sm leading-relaxed text-[#3A5457]">
+            {item.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

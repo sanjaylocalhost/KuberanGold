@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import RatesCalculator from '@/components/home/RatesCalculator.astro';
+import { SITE } from '@/config/site';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Digital Silver', url: '/silver' },
+];
+---
+
+<BaseLayout
+  title="Digital Silver — Buy, Hold & Sell Online | Kuberangold"
+  description="Explore digital silver on Kuberangold. Check live silver rates, calculate rupees to grams, and buy or sell via the existing app."
+  canonicalPath="/silver"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="Digital Silver"
+    title="Save in digital silver alongside gold."
+    description="Follow live silver rates, calculate quantities in rupees or grams, and transact directly in your Kuberangold account."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="site-container grid gap-6 md:grid-cols-3">
+      <article class="surface-card p-7">
+        <h2 class="text-xl font-bold text-[#015253]">One account for both metals</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#3A5457]">
+          Manage your digital silver and digital gold side by side using the existing Kuberangold app.
+        </p>
+      </article>
+      <article class="surface-card p-7">
+        <h2 class="text-xl font-bold text-[#015253]">Start with SIP</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#3A5457]">
+          Build your silver position gradually with a SIP starting from ₹10. [TODO] Confirm silver SIP terms.
+        </p>
+      </article>
+      <article class="surface-card p-7">
+        <h2 class="text-xl font-bold text-[#015253]">Specifications &amp; storage</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#3A5457]">
+          [TODO] Add verified silver purity, custody, and redemption details before launch.
+        </p>
+      </article>
+    </div>
+
+    <div class="site-container mt-10 flex flex-wrap gap-3">
+      <a href={SITE.appLinks.buySilver} class="btn-primary">Buy Silver</a>
+      <a href={SITE.appLinks.sellSilver} class="btn-secondary">Sell Silver</a>
+      <a href={SITE.appLinks.store} class="btn-secondary">Coins &amp; Bars Store</a>
+    </div>
+  </section>
+
+  <RatesCalculator />
+</BaseLayout>

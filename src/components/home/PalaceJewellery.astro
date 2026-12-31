@@ -1,0 +1,47 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<section
+  id="palace-jewellery"
+  data-coin-section="palace"
+  class="py-16 sm:py-24 bg-[#F2ECE0]/80 border-y border-[#2B9392]/20"
+>
+  <div class="site-container coin-safe-layer grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-6 order-2 lg:order-1">
+      <div class="relative rounded-3xl bg-peacock-ocean p-10 text-center shadow-xl overflow-hidden">
+        <div
+          class="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-[#E8CB7D]/30"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute -left-10 -bottom-10 h-36 w-36 rounded-full border border-[#88BCB7]/25"
+          aria-hidden="true"
+        ></div>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#E8CB7D]">
+          Kuberangold Palace
+        </p>
+        <p class="mt-4 font-heading text-3xl font-bold text-[#FAF7F0]">
+          Fine Jewellery
+        </p>
+        <p class="mt-3 text-sm text-[#C9DFDD] max-w-sm mx-auto">
+          [TODO] Replace with official Kuberangold Palace photography and verified collection details.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 order-1 lg:order-2">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#037282]">Jewellery</p>
+      <h2 class="mt-2 text-3xl font-bold text-[#015253] sm:text-4xl">
+        Jewellery at Kuberangold Palace
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#3A5457]">
+        Pair your digital gold journey with physical jewellery options at Kuberangold Palace.
+        [TODO] Add confirmed showroom locations, hallmarking notes, and exchange policy.
+      </p>
+      <div class="mt-7">
+        <a href={SITE.appLinks.palace} class="btn-primary">Explore Kuberangold Palace</a>
+      </div>
+    </div>
+  </div>
+</section>

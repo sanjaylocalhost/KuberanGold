@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import FaqSection from '@/components/home/FaqSection.astro';
+import { HOME_FAQS } from '@/data/faq';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'FAQ', url: '/faq' },
+];
+---
+
+<BaseLayout
+  title="Frequently Asked Questions | Kuberangold"
+  description="Find answers to common questions about digital gold, digital silver, SIP from ₹10, live rates, and Kuberangold Palace."
+  canonicalPath="/faq"
+  breadcrumbs={breadcrumbs}
+  faqs={HOME_FAQS}
+>
+  <PageHero
+    eyebrow="Help Center"
+    title="Frequently asked questions"
+    description="Clear answers on how Kuberangold works, live pricing, SIP from ₹10, and your account flow."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <FaqSection />
+</BaseLayout>

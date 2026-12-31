@@ -1,0 +1,130 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<section
+  id="hero"
+  data-coin-section="hero"
+  class="relative overflow-x-clip pt-10 pb-16 sm:pt-14 sm:pb-24"
+>
+  <!-- Soft ambient peacock/mint glow -->
+  <div
+    class="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(104,175,169,0.22)_0%,rgba(250,247,240,0)_70%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="site-container grid items-center gap-12 lg:grid-cols-12">
+    <!-- Copy column -->
+    <div class="coin-safe-layer lg:col-span-6 text-center lg:text-left">
+      <p class="inline-flex items-center gap-2 rounded-full border border-[#2B9392]/35 bg-white/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#015253]">
+        <span class="h-2 w-2 rounded-full bg-[#C9A24B]" aria-hidden="true"></span>
+        Digital Gold &amp; Silver in India
+      </p>
+
+      <h1 class="mt-5 text-4xl font-bold leading-[1.12] text-[#015253] sm:text-5xl lg:text-[3.5rem]">
+        Build your gold &amp; silver habit, one <span class="text-[#9B7421]">₹10</span> step at a time.
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-[#3A5457] sm:text-lg mx-auto lg:mx-0">
+        Buy, hold, and sell digital gold and silver online with Kuberangold. Start a SIP from ₹10,
+        explore physical coins and bars, and discover jewellery at Kuberangold Palace.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+        <a href={SITE.appLinks.buyGold} class="btn-primary">
+          Buy gold
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+        <a href="/sip" class="btn-secondary">
+          Explore SIP from ₹10
+        </a>
+      </div>
+
+      <dl class="mt-10 grid grid-cols-2 gap-4 max-w-md mx-auto lg:mx-0 text-left">
+        <div class="rounded-2xl border border-[#2B9392]/20 bg-white/75 px-4 py-3">
+          <dt class="text-xs font-medium uppercase tracking-wide text-[#3A5457]">Gold Rate</dt>
+          <dd class="mt-1 font-heading text-lg font-semibold text-[#015253]" data-live-gold>
+            Rate unavailable
+          </dd>
+        </div>
+        <div class="rounded-2xl border border-[#2B9392]/20 bg-white/75 px-4 py-3">
+          <dt class="text-xs font-medium uppercase tracking-wide text-[#3A5457]">Silver Rate</dt>
+          <dd class="mt-1 font-heading text-lg font-semibold text-[#015253]" data-live-silver>
+            Rate unavailable
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Phone mockup + coin landing slot above it -->
+    <div class="relative lg:col-span-6 flex flex-col items-center">
+      <!-- Dedicated space above the phone where the travelling 3D K coin starts -->
+      <div
+        id="coin-hero-anchor"
+        class="relative mb-3 flex h-36 w-36 items-center justify-center sm:h-44 sm:w-44"
+        aria-hidden="true"
+      >
+        <img
+          src="/images/coin-fallback.svg"
+          alt=""
+          width="176"
+          height="176"
+          class="h-full w-full object-contain transition-opacity duration-500"
+          data-coin-hero-fallback
+        />
+      </div>
+
+      <!-- Original phone mockup -->
+      <div class="coin-safe-layer relative w-full max-w-[18.5rem] rounded-[2.6rem] border-[8px] border-[#012B31] bg-[#012B31] p-2.5 shadow-[0_28px_60px_-24px_rgba(1,43,49,0.55)]">
+        <div class="mx-auto mb-2.5 h-5 w-24 rounded-full bg-[#012B31]"></div>
+        <div class="overflow-hidden rounded-[2rem] bg-[#FAF7F0] p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#015253]">Kuberangold</span>
+            <span class="rounded-full bg-[#015253]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#015253]">
+              Live
+            </span>
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-peacock-ocean p-4 text-[#FAF7F0]">
+            <p class="text-[11px] uppercase tracking-wider text-[#B6DBD7]">Digital Gold Rate</p>
+            <p class="mt-1 font-heading text-2xl font-bold text-[#E8CB7D]" data-live-gold>
+              Rate unavailable
+            </p>
+            <p class="mt-3 text-[11px] uppercase tracking-wider text-[#B6DBD7]">Digital Silver Rate</p>
+            <p class="mt-0.5 font-heading text-lg font-semibold text-[#FAF7F0]" data-live-silver>
+              Rate unavailable
+            </p>
+          </div>
+
+          <div class="mt-4 space-y-2.5">
+            <div class="flex items-center justify-between rounded-xl border border-[#2B9392]/25 bg-white px-3.5 py-2.5 text-sm">
+              <span class="font-medium text-[#0F2326]">Gold SIP</span>
+              <span class="font-semibold text-[#015253]">From ₹10</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-[#2B9392]/25 bg-white px-3.5 py-2.5 text-sm">
+              <span class="font-medium text-[#0F2326]">Coins &amp; Bars</span>
+              <span class="font-semibold text-[#015253]">Store →</span>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <a
+              href={SITE.appLinks.buyGold}
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#015253] text-xs font-semibold text-[#FAF7F0] hover:bg-[#037282]"
+            >
+              Buy
+            </a>
+            <a
+              href={SITE.appLinks.sellGold}
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#2B9392] text-xs font-semibold text-[#015253] hover:bg-[#015253]/5"
+            >
+              Sell
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

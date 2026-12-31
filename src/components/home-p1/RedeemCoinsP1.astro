@@ -1,0 +1,71 @@
+---
+import { SITE } from '@/config/site';
+
+const coins = [
+  {
+    weight: '1 g',
+    label: '1 gram Gold Coin',
+    note: '[TODO] Confirm minting & packaging details',
+  },
+  {
+    weight: '2 g',
+    label: '2 gram Gold Coin',
+    note: '[TODO] Confirm minting & packaging details',
+  },
+  {
+    weight: '5 g',
+    label: '5 gram Gold Coin',
+    note: '[TODO] Confirm minting & packaging details',
+  },
+];
+---
+
+<section id="redeem-section" class="relative py-20 sm:py-28 bg-[var(--bg-cream-light)] border-y border-[var(--border-soft)]">
+  <div class="site-container">
+    <div class="coin-over flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-deep)]">
+          Coins &amp; Bars
+        </p>
+        <h2 class="mt-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
+          Redeem into physical gold.
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={SITE.appLinks.store} class="btn-gold">Visit store</a>
+        <a href={SITE.appLinks.palace} class="btn-outline-gold">Kuberangold Palace</a>
+      </div>
+    </div>
+
+    <!-- Horizontal swipe on mobile; 3-column grid on desktop -->
+    <div
+      class="mt-12 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:pb-0"
+      data-stagger-group="redeem"
+    >
+      {coins.map((coin) => (
+        <article class="stagger-card coin-over cream-card shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-center p-7 flex flex-col items-center text-center">
+          <div class="relative flex h-44 w-44 items-center justify-center">
+            <div class="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,var(--gold-glow)_0%,transparent_72%)]" aria-hidden="true"></div>
+            <img
+              src="/images/kuberangold-coin.webp"
+              alt={coin.label}
+              width="160"
+              height="160"
+              loading="lazy"
+              decoding="async"
+              class="relative h-36 w-36 object-contain drop-shadow-[0_18px_28px_rgba(176,122,34,0.34)]"
+            />
+          </div>
+          <span class="mt-3 rounded-full bg-[var(--gold-start)]/15 px-3.5 py-1 text-xs font-bold text-[var(--gold-deep)]">
+            {coin.weight}
+          </span>
+          <h3 class="mt-3 text-xl font-bold">{coin.label}</h3>
+          <p class="mt-2 text-xs text-[var(--ink-muted)]">{coin.note}</p>
+          <a href={SITE.appLinks.store} class="btn-outline-gold mt-6 w-full text-sm">
+            View in store
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
